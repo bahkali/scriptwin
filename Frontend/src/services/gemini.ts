@@ -41,6 +41,10 @@ export const generateFullVideoPackage = async (topic: string, tone: string): Pro
       }
     });
 
+    if (!response.text) {
+      throw new Error("No response text from Gemini API");
+    }
+
     const data = JSON.parse(response.text.trim());
     return { ...data, topic };
   } catch (error) {
@@ -56,9 +60,21 @@ export const researchTrends = async (query: string): Promise<{ text: string; sou
       contents: `Find the latest trending info about: ${query}.`,
       config: { tools: [{ googleSearch: {} }] },
     });
+    const chunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    const mappedSources: GroundingChunk[] = chunks
+      .filter((chunk): chunk is GroundingChunk => 
+        chunk.web?.uri !== undefined && chunk.web?.title !== undefined
+      )
+      .map(chunk => ({
+        web: {
+          uri: chunk.web!.uri!,
+          title: chunk.web!.title!
+        }
+      }));
+
     return { 
       text: response.text || "", 
-      sources: response.candidates?.[0]?.groundingMetadata?.groundingChunks || [] 
+      sources: mappedSources
     };
   } catch (error) {
     console.error("Trends error:", error);
