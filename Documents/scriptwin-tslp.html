@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scriptwin TSLP - Tweet-Sized Landing Pages</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF4D4D;
+            --primary-dark: #E63939;
+            --secondary: #0F172A;
+            --tertiary: #1E293B;
+            --accent-green: #10B981;
+            --accent-blue: #3B82F6;
+            --accent-purple: #8B5CF6;
+            --accent-yellow: #F59E0B;
+            --text-white: #F8FAFC;
+            --text-gray: #94A3B8;
+            --text-muted: #64748B;
+            --border: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--secondary) 0%, #1a1a2e 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 77, 77, 0.15);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Variant Selector */
+        .variant-selector {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .variant-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-gray);
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .variant-btn:hover {
+            border-color: var(--primary);
+            color: var(--text-white);
+        }
+
+        .variant-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* TSLP Container */
+        .tslp-showcase {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .tslp-label {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tslp-label h2 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .char-count {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .char-count span {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        /* The Actual TSLP */
+        .tslp {
+            background: white;
+            border-radius: 16px;
+            max-width: 680px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .tslp-inner {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            min-height: 380px;
+        }
+
+        @media (max-width: 600px) {
+            .tslp-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Photo Side */
+        .tslp-photo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .founder-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 4px solid white;
+        }
+
+        .founder-name {
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .founder-title {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .quirky-badge {
+            position: absolute;
+            bottom: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Copy Side */
+        .tslp-copy {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #1F2937;
+        }
+
+        .intro-line {
+            font-size: 13px;
+            color: #6B7280;
+            margin-bottom: 4px;
+        }
+
+        .headline {
+            font-size: 22px;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .social-proof {
+            font-size: 13px;
+            color: #6B7280;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .social-proof strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .benefits {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .benefits li {
+            font-size: 13px;
+            color: #374151;
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .benefits li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .cta-text {
+            font-size: 12px;
+            color: #6B7280;
+            margin-bottom: 10px;
+        }
+
+        .cta-text em {
+            font-style: normal;
+            color: #9CA3AF;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .email-input:focus {
+            border-color: var(--primary);
+        }
+
+        .email-input::placeholder {
+            color: #9CA3AF;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Variant-specific styles */
+        .tslp.variant-b .tslp-photo {
+            background: linear-gradient(135deg, #FF4D4D 0%, #FF8A5B 100%);
+        }
+
+        .tslp.variant-c .tslp-photo {
+            background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+        }
+
+        /* Copy Display */
+        .copy-breakdown {
+            background: var(--tertiary);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .copy-breakdown h3 {
+            font-size: 14px;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .raw-copy {
+            background: var(--secondary);
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--text-gray);
+            white-space: pre-wrap;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .specs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .spec-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .spec-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .spec-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin-bottom: 4px;
+        }
+
+        .spec-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Strategy Section */
+        .strategy-section {
+            margin-top: 60px;
+        }
+
+        .strategy-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .strategy-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .strategy-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .strategy-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .strategy-card:nth-child(1) .strategy-icon { background: linear-gradient(135deg, var(--primary), #FF8A5B); }
+        .strategy-card:nth-child(2) .strategy-icon { background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); }
+        .strategy-card:nth-child(3) .strategy-icon { background: linear-gradient(135deg, var(--accent-green), var(--accent-blue)); }
+
+        .strategy-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .strategy-list {
+            list-style: none;
+        }
+
+        .strategy-list li {
+            font-size: 13px;
+            color: var(--text-gray);
+            padding: 8px 0;
+            padding-left: 16px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .strategy-list li:last-child {
+            border-bottom: none;
+        }
+
+        .strategy-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand span {
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hide variants by default */
+        .tslp-variant { display: none; }
+        .tslp-variant.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="badge">🎯 Maximum Impact, Minimum Words</div>
+            <h1>Scriptwin <span>Tweet-Sized</span> Landing Pages</h1>
+            <p class="subtitle">Ultra-minimal, high-converting landing pages under 280 characters. Three A/B test variants ready to deploy.</p>
+        </header>
+
+        <!-- Variant Selector -->
+        <div class="variant-selector">
+            <button class="variant-btn active" onclick="showVariant('a')">Variant A: Founder Story</button>
+            <button class="variant-btn" onclick="showVariant('b')">Variant B: Social Proof</button>
+            <button class="variant-btn" onclick="showVariant('c')">Variant C: Urgency</button>
+        </div>
+
+        <!-- TSLP Showcase -->
+        <div class="tslp-showcase">
+            <div class="tslp-label">
+                <h2>Live Preview</h2>
+                <p class="char-count">Copy Length: <span id="charCount">247</span> / 280 characters</p>
+            </div>
+
+            <!-- Variant A: Founder Story -->
+            <div class="tslp-variant active" id="variant-a">
+                <div class="tslp">
+                    <div class="tslp-inner">
+                        <div class="tslp-photo">
+                            <div class="founder-avatar">👨‍💻</div>
+                            <div class="founder-name">Alex Chen</div>
+                            <div class="founder-title">Founder, Scriptwin</div>
+                            <div class="quirky-badge">🎬 Former YouTuber</div>
+                        </div>
+                        <div class="tslp-copy">
+                            <p class="intro-line">Hi, I'm Alex and this is:</p>
+                            <h2 class="headline">The 7-Step Script Blueprint</h2>
+                            <p class="social-proof">I went from <strong>8-hour scripts to 2 hours</strong>. Now I'm giving away the exact system.</p>
+                            <ul class="benefits">
+                                <li>The P-P-P Hook Formula</li>
+                                <li>Voice capture worksheet</li>
+                                <li>3 proven script templates</li>
+                            </ul>
+                            <p class="cta-text">Get the blueprint <em>(free for now, not forever)</em></p>
+                            <form class="email-form" onsubmit="return false;">
+                                <input type="email" class="email-input" placeholder="your@email.com">
+                                <button type="submit" class="submit-btn">Get It Free</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="copy-breakdown">
+                    <h3>📝 Raw Copy (247 Characters)</h3>
+                    <div class="raw-copy">Hi, I'm Alex and this is:
+The 7-Step Script Blueprint
+I went from 8-hour scripts to 2 hours. Now I'm giving away the exact system.
+• The P-P-P Hook Formula
+• Voice capture worksheet
+• 3 proven script templates
+Get the blueprint (free for now, not forever)</div>
+                </div>
+            </div>
+
+            <!-- Variant B: Social Proof -->
+            <div class="tslp-variant" id="variant-b">
+                <div class="tslp variant-b">
+                    <div class="tslp-inner">
+                        <div class="tslp-photo">
+                            <div class="founder-avatar">🚀</div>
+                            <div class="founder-name">Scriptwin</div>
+                            <div class="founder-title">For YouTube Creators</div>
+                            <div class="quirky-badge">⭐ 500+ creators</div>
+                        </div>
+                        <div class="tslp-copy">
+                            <p class="intro-line">Join 500+ creators who use:</p>
+                            <h2 class="headline">The YouTube Script Blueprint</h2>
+                            <p class="social-proof">Creators say it cuts script time by <strong>60%</strong>. See why they call it "the only guide that actually works."</p>
+                            <ul class="benefits">
+                                <li>Hook formula that stops scrolls</li>
+                                <li>Templates for every niche</li>
+                                <li>Voice capture guide</li>
+                            </ul>
+                            <p class="cta-text">Free download <em>(11,247 downloads)</em></p>
+                            <form class="email-form" onsubmit="return false;">
+                                <input type="email" class="email-input" placeholder="your@email.com">
+                                <button type="submit" class="submit-btn">Send It</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="copy-breakdown">
+                    <h3>📝 Raw Copy (269 Characters)</h3>
+                    <div class="raw-copy">Join 500+ creators who use:
+The YouTube Script Blueprint
+Creators say it cuts script time by 60%. See why they call it "the only guide that actually works."
+• Hook formula that stops scrolls
+• Templates for every niche
+• Voice capture guide
+Free download (11,247 downloads)</div>
+                </div>
+            </div>
+
+            <!-- Variant C: Urgency -->
+            <div class="tslp-variant" id="variant-c">
+                <div class="tslp variant-c">
+                    <div class="tslp-inner">
+                        <div class="tslp-photo">
+                            <div class="founder-avatar">⏰</div>
+                            <div class="founder-name">Limited Time</div>
+                            <div class="founder-title">Free Blueprint</div>
+                            <div class="quirky-badge">🔥 Going paid soon</div>
+                        </div>
+                        <div class="tslp-copy">
+                            <p class="intro-line">Before this becomes a paid course:</p>
+                            <h2 class="headline">The Script Speed System</h2>
+                            <p class="social-proof">The exact playbook that helped me write <strong>4 scripts in 2 hours</strong>. Grab it while it's free.</p>
+                            <ul class="benefits">
+                                <li>The 15-minute outline method</li>
+                                <li>AI prompt templates</li>
+                                <li>Hook swipe file (47 hooks)</li>
+                            </ul>
+                            <p class="cta-text">Free for now <em>(pricing it at $47 next month)</em></p>
+                            <form class="email-form" onsubmit="return false;">
+                                <input type="email" class="email-input" placeholder="your@email.com">
+                                <button type="submit" class="submit-btn">Get Free Access</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="copy-breakdown">
+                    <h3>📝 Raw Copy (276 Characters)</h3>
+                    <div class="raw-copy">Before this becomes a paid course:
+The Script Speed System
+The exact playbook that helped me write 4 scripts in 2 hours. Grab it while it's free.
+• The 15-minute outline method
+• AI prompt templates
+• Hook swipe file (47 hooks)
+Free for now (pricing it at $47 next month)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Specs -->
+        <div class="specs-grid">
+            <div class="spec-card">
+                <div class="spec-icon">📝</div>
+                <div class="spec-value">&lt;280</div>
+                <div class="spec-label">Characters</div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-icon">🎯</div>
+                <div class="spec-value">1</div>
+                <div class="spec-label">Single CTA</div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-icon">📱</div>
+                <div class="spec-value">100%</div>
+                <div class="spec-label">Mobile-First</div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-icon">⚡</div>
+                <div class="spec-value">&lt;1s</div>
+                <div class="spec-label">Load Time</div>
+            </div>
+        </div>
+
+        <!-- Strategy Section -->
+        <section class="strategy-section">
+            <h2>Conversion Strategy</h2>
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <div class="strategy-card-header">
+                        <div class="strategy-icon">🧪</div>
+                        <h3>A/B Testing Plan</h3>
+                    </div>
+                    <ul class="strategy-list">
+                        <li>Week 1-2: Test all 3 variants equally (33% each)</li>
+                        <li>Week 3: Identify winner (>20% conversion lift)</li>
+                        <li>Week 4: Test CTA button copy on winner</li>
+                        <li>Week 5: Test photo vs illustration</li>
+                        <li>Success: 25%+ opt-in rate target</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-card-header">
+                        <div class="strategy-icon">📣</div>
+                        <h3>Distribution Channels</h3>
+                    </div>
+                    <ul class="strategy-list">
+                        <li>Twitter bio link + pinned thread</li>
+                        <li>Reddit r/NewTubers value posts</li>
+                        <li>YouTube video descriptions</li>
+                        <li>Facebook group engagement</li>
+                        <li>Creator Discord communities</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-card-header">
+                        <div class="strategy-icon">📊</div>
+                        <h3>Success Metrics</h3>
+                    </div>
+                    <ul class="strategy-list">
+                        <li>Opt-in Rate: Target 25-35%</li>
+                        <li>Time on Page: &lt;30 seconds</li>
+                        <li>Bounce Rate: &lt;40%</li>
+                        <li>Mobile Conversion: +80%</li>
+                        <li>Lead-to-Trial: 15%</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">Script<span>win</span></div>
+            <p>Tweet-Sized Landing Pages • v1.0</p>
+        </footer>
+    </div>
+
+    <script>
+        const charCounts = {
+            'a': 247,
+            'b': 269,
+            'c': 276
+        };
+
+        function showVariant(variant) {
+            // Hide all variants
+            document.querySelectorAll('.tslp-variant').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show selected variant
+            document.getElementById(`variant-${variant}`).classList.add('active');
+            
+            // Update buttons
+            document.querySelectorAll('.variant-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update char count
+            document.getElementById('charCount').textContent = charCounts[variant];
+        }
+    </script>
+</body>
+</html>

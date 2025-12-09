@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scriptwin Sales Funnel System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF4D4D;
+            --primary-light: #FF6B6B;
+            --secondary: #0F172A;
+            --tertiary: #1E293B;
+            --accent-green: #10B981;
+            --accent-blue: #3B82F6;
+            --accent-purple: #8B5CF6;
+            --accent-yellow: #F59E0B;
+            --accent-pink: #EC4899;
+            --accent-cyan: #06B6D4;
+            --accent-orange: #F97316;
+            --text-white: #F8FAFC;
+            --text-gray: #94A3B8;
+            --text-muted: #64748B;
+            --border: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--secondary) 0%, #1a1a2e 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 50px 40px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 77, 77, 0.12) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 77, 77, 0.15);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .section-badge {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Funnel Visualization */
+        .funnel-visual {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .funnel-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .funnel-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .funnel-stage:hover {
+            transform: scale(1.02);
+        }
+
+        .funnel-shape {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px 40px;
+            clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+            position: relative;
+        }
+
+        .stage-awareness .funnel-shape {
+            width: 700px;
+            background: linear-gradient(135deg, var(--accent-blue), #60A5FA);
+        }
+
+        .stage-interest .funnel-shape {
+            width: 580px;
+            background: linear-gradient(135deg, var(--accent-cyan), #22D3EE);
+        }
+
+        .stage-consideration .funnel-shape {
+            width: 460px;
+            background: linear-gradient(135deg, var(--accent-purple), #A78BFA);
+        }
+
+        .stage-decision .funnel-shape {
+            width: 340px;
+            background: linear-gradient(135deg, var(--accent-yellow), #FBBF24);
+        }
+
+        .stage-retention .funnel-shape {
+            width: 220px;
+            background: linear-gradient(135deg, var(--accent-green), #34D399);
+            clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+        }
+
+        .stage-content {
+            color: white;
+            z-index: 2;
+        }
+
+        .stage-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stage-metric {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .stage-conversion {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .funnel-side-info {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+
+        .funnel-side-info.left {
+            left: 40px;
+            text-align: right;
+        }
+
+        .funnel-side-info.right {
+            right: 40px;
+            text-align: left;
+        }
+
+        .side-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .side-item.left {
+            justify-content: flex-end;
+        }
+
+        .side-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Metrics Bar */
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .metric-detail {
+            font-size: 10px;
+            color: var(--text-gray);
+            margin-top: 8px;
+        }
+
+        /* Stage Details Grid */
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .stage-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stage-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .stage-card-header {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stage-card.awareness .stage-card-header { background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1)); border-bottom: 2px solid var(--accent-blue); }
+        .stage-card.interest .stage-card-header { background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(6, 182, 212, 0.1)); border-bottom: 2px solid var(--accent-cyan); }
+        .stage-card.consideration .stage-card-header { background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.1)); border-bottom: 2px solid var(--accent-purple); }
+        .stage-card.decision .stage-card-header { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1)); border-bottom: 2px solid var(--accent-yellow); }
+        .stage-card.retention .stage-card-header { background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1)); border-bottom: 2px solid var(--accent-green); }
+
+        .stage-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .stage-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .stage-goal {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .stage-card-body {
+            padding: 20px;
+        }
+
+        .tactic-list {
+            list-style: none;
+        }
+
+        .tactic-item {
+            font-size: 12px;
+            color: var(--text-gray);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .tactic-item:last-child {
+            border-bottom: none;
+        }
+
+        .tactic-icon {
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* Traffic Channels */
+        .channels-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .channel-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .channel-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .channel-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+        }
+
+        .channel-card:nth-child(1) .channel-icon { background: linear-gradient(135deg, #FF0000, #CC0000); }
+        .channel-card:nth-child(2) .channel-icon { background: linear-gradient(135deg, #FF4500, #FF5722); }
+        .channel-card:nth-child(3) .channel-icon { background: linear-gradient(135deg, #1DA1F2, #0D8BD9); }
+        .channel-card:nth-child(4) .channel-icon { background: linear-gradient(135deg, #5865F2, #7289DA); }
+
+        .channel-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .channel-audience {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .channel-tactics {
+            text-align: left;
+            background: var(--tertiary);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .channel-tactic {
+            font-size: 11px;
+            color: var(--text-gray);
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .channel-tactic::before {
+            content: '→';
+            color: var(--primary);
+            font-size: 10px;
+        }
+
+        /* Landing Pages Section */
+        .landing-pages-section {
+            margin-bottom: 60px;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .page-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .page-card:hover {
+            border-color: var(--primary);
+        }
+
+        .page-preview {
+            height: 140px;
+            background: var(--tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 77, 77, 0.1), rgba(139, 92, 246, 0.1));
+        }
+
+        .page-mockup {
+            width: 80%;
+            height: 80%;
+            background: var(--secondary);
+            border-radius: 8px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+        }
+
+        .mockup-header {
+            height: 20%;
+            background: var(--primary);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .mockup-content {
+            flex: 1;
+            display: flex;
+            gap: 8px;
+        }
+
+        .mockup-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mockup-line {
+            height: 6px;
+            background: var(--tertiary);
+            border-radius: 3px;
+        }
+
+        .mockup-line:nth-child(1) { width: 80%; }
+        .mockup-line:nth-child(2) { width: 60%; }
+        .mockup-line:nth-child(3) { width: 70%; }
+
+        .mockup-form {
+            width: 40%;
+            background: var(--tertiary);
+            border-radius: 4px;
+        }
+
+        .page-info {
+            padding: 20px;
+        }
+
+        .page-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .page-purpose {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .page-elements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .page-element {
+            font-size: 10px;
+            padding: 4px 8px;
+            background: var(--tertiary);
+            border-radius: 4px;
+            color: var(--text-gray);
+        }
+
+        /* Conversion Flow */
+        .conversion-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .conversion-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .conversion-flow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 80px;
+            right: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent-purple), var(--accent-yellow), var(--accent-green));
+            border-radius: 2px;
+            transform: translateY(-50%);
+        }
+
+        .flow-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flow-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 12px;
+            border: 4px solid var(--secondary);
+        }
+
+        .flow-step:nth-child(1) .flow-icon { background: var(--accent-blue); }
+        .flow-step:nth-child(2) .flow-icon { background: var(--accent-cyan); }
+        .flow-step:nth-child(3) .flow-icon { background: var(--accent-purple); }
+        .flow-step:nth-child(4) .flow-icon { background: var(--accent-yellow); }
+        .flow-step:nth-child(5) .flow-icon { background: var(--accent-green); }
+
+        .flow-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .flow-conversion {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .flow-desc {
+            font-size: 10px;
+            color: var(--text-muted);
+            max-width: 120px;
+            margin: 0 auto;
+        }
+
+        /* Value Ladder */
+        .value-ladder-section {
+            margin-bottom: 60px;
+        }
+
+        .ladder-visual {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            padding: 40px 20px;
+        }
+
+        .ladder-step {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .ladder-step:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .ladder-step:nth-child(1) { height: 200px; width: 180px; }
+        .ladder-step:nth-child(2) { height: 260px; width: 180px; }
+        .ladder-step:nth-child(3) { height: 320px; width: 180px; }
+        .ladder-step:nth-child(4) { height: 380px; width: 180px; }
+
+        .ladder-step::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 0 0 16px 16px;
+        }
+
+        .ladder-step:nth-child(1)::before { background: var(--accent-green); }
+        .ladder-step:nth-child(2)::before { background: var(--accent-blue); }
+        .ladder-step:nth-child(3)::before { background: var(--accent-purple); }
+        .ladder-step:nth-child(4)::before { background: var(--accent-yellow); }
+
+        .ladder-price {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .ladder-step:nth-child(1) .ladder-price { color: var(--accent-green); }
+        .ladder-step:nth-child(2) .ladder-price { color: var(--accent-blue); }
+        .ladder-step:nth-child(3) .ladder-price { color: var(--accent-purple); }
+        .ladder-step:nth-child(4) .ladder-price { color: var(--accent-yellow); }
+
+        .ladder-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .ladder-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .ladder-features {
+            text-align: left;
+        }
+
+        .ladder-feature {
+            font-size: 10px;
+            color: var(--text-gray);
+            padding: 3px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ladder-feature::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-size: 10px;
+        }
+
+        /* Tech Stack */
+        .tech-section {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .tech-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            border-color: var(--accent-purple);
+        }
+
+        .tech-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .tech-name {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .tech-tool {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: var(--tertiary);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 77, 77, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 77, 77, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255, 77, 77, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand span {
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stages-grid { grid-template-columns: repeat(3, 1fr); }
+            .channels-grid { grid-template-columns: repeat(2, 1fr); }
+            .pages-grid { grid-template-columns: repeat(2, 1fr); }
+            .metrics-bar { grid-template-columns: repeat(3, 1fr); }
+            .tech-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .stages-grid { grid-template-columns: 1fr; }
+            .channels-grid { grid-template-columns: 1fr; }
+            .pages-grid { grid-template-columns: 1fr; }
+            .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+            .tech-grid { grid-template-columns: repeat(2, 1fr); }
+            .ladder-visual { flex-direction: column; align-items: center; }
+            .ladder-step { height: auto !important; width: 100% !important; max-width: 300px; }
+            .conversion-flow { flex-direction: column; gap: 30px; }
+            .conversion-flow::before { display: none; }
+            h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="badge">🎯 Complete Conversion System</div>
+            <h1>Scriptwin <span>Sales Funnel</span></h1>
+            <p class="subtitle">End-to-end customer journey from awareness to retention with optimized conversion at every stage</p>
+        </header>
+
+        <!-- Funnel Visualization -->
+        <section class="funnel-visual">
+            <div class="section-header">
+                <h2>Funnel Architecture</h2>
+            </div>
+
+            <div class="funnel-container">
+                <!-- Awareness -->
+                <div class="funnel-stage stage-awareness">
+                    <div class="funnel-side-info left">
+                        <div class="side-item left"><span>Reddit Communities</span> <div class="side-dot" style="background: var(--accent-blue);"></div></div>
+                        <div class="side-item left"><span>YouTube Ads</span> <div class="side-dot" style="background: var(--accent-blue);"></div></div>
+                        <div class="side-item left"><span>SEO Content</span> <div class="side-dot" style="background: var(--accent-blue);"></div></div>
+                    </div>
+                    <div class="funnel-shape">
+                        <div class="stage-content">
+                            <div class="stage-name">AWARENESS (TOFU)</div>
+                            <div class="stage-metric">10,000</div>
+                            <div class="stage-conversion">Monthly Visitors</div>
+                        </div>
+                    </div>
+                    <div class="funnel-side-info right">
+                        <div class="side-item"><div class="side-dot" style="background: var(--accent-blue);"></div> <span>Twitter/X</span></div>
+                        <div class="side-item"><div class="side-dot" style="background: var(--accent-blue);"></div> <span>Discord Servers</span></div>
+                        <div class="side-item"><div class="side-dot" style="background: var(--accent-blue);"></div> <span>Podcast Ads</span></div>
+                    </div>
+                </div>
+
+                <!-- Interest -->
+                <div class="funnel-stage stage-interest">
+                    <div class="funnel-side-info left">
+                        <div class="side-item left"><span>Lead Magnet</span> <div class="side-dot" style="background: var(--accent-cyan);"></div></div>
+                        <div class="side-item left"><span>Email Opt-in</span> <div class="side-dot" style="background: var(--accent-cyan);"></div></div>
+                    </div>
+                    <div class="funnel-shape">
+                        <div class="stage-content">
+                            <div class="stage-name">INTEREST</div>
+                            <div class="stage-metric">3,000</div>
+                            <div class="stage-conversion">30% opt-in rate</div>
+                        </div>
+                    </div>
+                    <div class="funnel-side-info right">
+                        <div class="side-item"><div class="side-dot" style="background: var(--accent-cyan);"></div> <span>Retargeting</span></div>
+                        <div class="side-item"><div class="side-dot" style="background: var(--accent-cyan);"></div> <span>Nurture Emails</span></div>
+                    </div>
+                </div>
+
+                <!-- Consideration -->
+                <div class="funnel-stage stage-consideration">
+                    <div class="funnel-side-info left">
+                        <div class="side-item left"><span>Free Trial</span> <div class="side-dot" style="background: var(--accent-purple);"></div></div>
+                    </div>
+                    <div class="funnel-shape">
+                        <div class="stage-content">
+                            <div class="stage-name">CONSIDERATION</div>
+                            <div class="stage-metric">450</div>
+                            <div class="stage-conversion">15% trial rate</div>
+                        </div>
+                    </div>
+                    <div class="funnel-side-info right">
+                        <div class="side-item"><div class="side-dot" style="background: var(--accent-purple);"></div> <span>Demo/Case Studies</span></div>
+                    </div>
+                </div>
+
+                <!-- Decision -->
+                <div class="funnel-stage stage-decision">
+                    <div class="funnel-shape">
+                        <div class="stage-content">
+                            <div class="stage-name">DECISION</div>
+                            <div class="stage-metric">113</div>
+                            <div class="stage-conversion">25% trial→paid</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retention -->
+                <div class="funnel-stage stage-retention">
+                    <div class="funnel-shape">
+                        <div class="stage-content">
+                            <div class="stage-name">RETENTION</div>
+                            <div class="stage-metric">107</div>
+                            <div class="stage-conversion">95% retained</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics Bar -->
+        <div class="metrics-bar">
+            <div class="metric-card">
+                <div class="metric-value">1.13%</div>
+                <div class="metric-label">Overall Conversion</div>
+                <div class="metric-detail">Visitor → Customer</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">$50</div>
+                <div class="metric-label">Target CAC</div>
+                <div class="metric-detail">Customer Acquisition Cost</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">$348</div>
+                <div class="metric-label">12-mo LTV</div>
+                <div class="metric-detail">$29/mo × 12 mo</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">7:1</div>
+                <div class="metric-label">LTV:CAC Ratio</div>
+                <div class="metric-detail">Target: 3:1+</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">&lt;5%</div>
+                <div class="metric-label">Monthly Churn</div>
+                <div class="metric-detail">Retention focus</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">1.7 mo</div>
+                <div class="metric-label">Payback Period</div>
+                <div class="metric-detail">$50 CAC ÷ $29/mo</div>
+            </div>
+        </div>
+
+        <!-- Stage Details -->
+        <section>
+            <div class="section-header">
+                <h2>Stage Tactics</h2>
+                <span class="section-badge" style="background: rgba(255, 77, 77, 0.15); color: var(--primary);">5 Stages</span>
+            </div>
+
+            <div class="stages-grid">
+                <!-- Awareness -->
+                <div class="stage-card awareness">
+                    <div class="stage-card-header">
+                        <div class="stage-icon">📢</div>
+                        <div class="stage-title">Awareness</div>
+                        <div class="stage-goal">Generate traffic</div>
+                    </div>
+                    <div class="stage-card-body">
+                        <ul class="tactic-list">
+                            <li class="tactic-item"><span class="tactic-icon">🎯</span> Reddit r/NewTubers engagement</li>
+                            <li class="tactic-item"><span class="tactic-icon">📺</span> YouTube pre-roll ads</li>
+                            <li class="tactic-item"><span class="tactic-icon">🔍</span> SEO blog content</li>
+                            <li class="tactic-item"><span class="tactic-icon">🐦</span> Twitter/X creator tips</li>
+                            <li class="tactic-item"><span class="tactic-icon">🎙️</span> Podcast sponsorships</li>
+                            <li class="tactic-item"><span class="tactic-icon">🤝</span> Influencer partnerships</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interest -->
+                <div class="stage-card interest">
+                    <div class="stage-card-header">
+                        <div class="stage-icon">📥</div>
+                        <div class="stage-title">Interest</div>
+                        <div class="stage-goal">Capture leads</div>
+                    </div>
+                    <div class="stage-card-body">
+                        <ul class="tactic-list">
+                            <li class="tactic-item"><span class="tactic-icon">📄</span> 7-Step Script Blueprint</li>
+                            <li class="tactic-item"><span class="tactic-icon">✉️</span> Email nurture sequence</li>
+                            <li class="tactic-item"><span class="tactic-icon">🔄</span> Retargeting campaigns</li>
+                            <li class="tactic-item"><span class="tactic-icon">⭐</span> Social proof widgets</li>
+                            <li class="tactic-item"><span class="tactic-icon">🎁</span> Content upgrades</li>
+                            <li class="tactic-item"><span class="tactic-icon">💬</span> Live chat engagement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Consideration -->
+                <div class="stage-card consideration">
+                    <div class="stage-card-header">
+                        <div class="stage-icon">🧪</div>
+                        <div class="stage-title">Consideration</div>
+                        <div class="stage-goal">Start trials</div>
+                    </div>
+                    <div class="stage-card-body">
+                        <ul class="tactic-list">
+                            <li class="tactic-item"><span class="tactic-icon">🆓</span> Free trial (3 scripts)</li>
+                            <li class="tactic-item"><span class="tactic-icon">📊</span> Case study pages</li>
+                            <li class="tactic-item"><span class="tactic-icon">🎥</span> Demo video</li>
+                            <li class="tactic-item"><span class="tactic-icon">⚖️</span> Comparison pages</li>
+                            <li class="tactic-item"><span class="tactic-icon">❓</span> FAQ objection handling</li>
+                            <li class="tactic-item"><span class="tactic-icon">📞</span> 1:1 onboarding calls</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Decision -->
+                <div class="stage-card decision">
+                    <div class="stage-card-header">
+                        <div class="stage-icon">💳</div>
+                        <div class="stage-title">Decision</div>
+                        <div class="stage-goal">Convert to paid</div>
+                    </div>
+                    <div class="stage-card-body">
+                        <ul class="tactic-list">
+                            <li class="tactic-item"><span class="tactic-icon">⏰</span> Trial expiry urgency</li>
+                            <li class="tactic-item"><span class="tactic-icon">🎁</span> Early bird discount</li>
+                            <li class="tactic-item"><span class="tactic-icon">🛡️</span> Money-back guarantee</li>
+                            <li class="tactic-item"><span class="tactic-icon">💰</span> Clear pricing page</li>
+                            <li class="tactic-item"><span class="tactic-icon">✨</span> Checkout optimization</li>
+                            <li class="tactic-item"><span class="tactic-icon">📧</span> Cart abandonment emails</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Retention -->
+                <div class="stage-card retention">
+                    <div class="stage-card-header">
+                        <div class="stage-icon">💎</div>
+                        <div class="stage-title">Retention</div>
+                        <div class="stage-goal">Maximize LTV</div>
+                    </div>
+                    <div class="stage-card-body">
+                        <ul class="tactic-list">
+                            <li class="tactic-item"><span class="tactic-icon">🎓</span> Customer onboarding</li>
+                            <li class="tactic-item"><span class="tactic-icon">⬆️</span> Upgrade sequences</li>
+                            <li class="tactic-item"><span class="tactic-icon">🎉</span> Milestone celebrations</li>
+                            <li class="tactic-item"><span class="tactic-icon">🔗</span> Referral program</li>
+                            <li class="tactic-item"><span class="tactic-icon">💬</span> Community access</li>
+                            <li class="tactic-item"><span class="tactic-icon">🔄</span> Win-back campaigns</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Traffic Channels -->
+        <section class="channels-section">
+            <div class="section-header">
+                <h2>Traffic Generation Channels</h2>
+                <span class="section-badge" style="background: rgba(59, 130, 246, 0.15); color: var(--accent-blue);">Primary Sources</span>
+            </div>
+
+            <div class="channels-grid">
+                <div class="channel-card">
+                    <div class="channel-icon">📺</div>
+                    <div class="channel-name">YouTube</div>
+                    <div class="channel-audience">200K+ views on AI tools</div>
+                    <div class="channel-tactics">
+                        <div class="channel-tactic">Pre-roll ads on creator content</div>
+                        <div class="channel-tactic">Sponsorships with mid-tier creators</div>
+                        <div class="channel-tactic">Tutorial videos (SEO)</div>
+                        <div class="channel-tactic">Case study content</div>
+                    </div>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-icon">💬</div>
+                    <div class="channel-name">Reddit</div>
+                    <div class="channel-audience">r/NewTubers 174K members</div>
+                    <div class="channel-tactics">
+                        <div class="channel-tactic">Value-first community posts</div>
+                        <div class="channel-tactic">AMA sessions</div>
+                        <div class="channel-tactic">Script tip threads</div>
+                        <div class="channel-tactic">r/PartneredYouTube engagement</div>
+                    </div>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-icon">🐦</div>
+                    <div class="channel-name">Twitter/X</div>
+                    <div class="channel-audience">Creator community</div>
+                    <div class="channel-tactics">
+                        <div class="channel-tactic">Build-in-public threads</div>
+                        <div class="channel-tactic">Daily scriptwriting tips</div>
+                        <div class="channel-tactic">Engagement with creators</div>
+                        <div class="channel-tactic">Testimonial threads</div>
+                    </div>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-icon">💜</div>
+                    <div class="channel-name">Discord</div>
+                    <div class="channel-audience">YouTube Creator Café ~70K</div>
+                    <div class="channel-tactics">
+                        <div class="channel-tactic">Community server presence</div>
+                        <div class="channel-tactic">Script feedback sessions</div>
+                        <div class="channel-tactic">Beta tester recruitment</div>
+                        <div class="channel-tactic">Exclusive tip sharing</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Landing Pages -->
+        <section class="landing-pages-section">
+            <div class="section-header">
+                <h2>Key Landing Pages</h2>
+                <span class="section-badge" style="background: rgba(139, 92, 246, 0.15); color: var(--accent-purple);">Conversion Focused</span>
+            </div>
+
+            <div class="pages-grid">
+                <div class="page-card">
+                    <div class="page-preview">
+                        <div class="page-mockup">
+                            <div class="mockup-header"></div>
+                            <div class="mockup-content">
+                                <div class="mockup-text">
+                                    <div class="mockup-line"></div>
+                                    <div class="mockup-line"></div>
+                                    <div class="mockup-line"></div>
+                                </div>
+                                <div class="mockup-form"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-info">
+                        <div class="page-name">Lead Magnet Page</div>
+                        <div class="page-purpose">Capture email for 7-Step Blueprint</div>
+                        <div class="page-elements">
+                            <span class="page-element">Headline</span>
+                            <span class="page-element">Problem/Solution</span>
+                            <span class="page-element">Email Form</span>
+                            <span class="page-element">Social Proof</span>
+                            <span class="page-element">Trust Badges</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-card">
+                    <div class="page-preview">
+                        <div class="page-mockup">
+                            <div class="mockup-header"></div>
+                            <div class="mockup-content">
+                                <div class="mockup-text">
+                                    <div class="mockup-line"></div>
+                                    <div class="mockup-line"></div>
+                                    <div class="mockup-line"></div>
+                                </div>
+                                <div class="mockup-form"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-info">
+                        <div class="page-name">Free Trial Page</div>
+                        <div class="page-purpose">Start 3-script trial, no CC required</div>
+                        <div class="page-elements">
+                            <span class="page-element">Demo Video</span>
+                            <span class="page-element">Feature List</span>
+                            <span class="page-element">Testimonials</span>
+                            <span class="page-element">FAQ</span>
+                            <span class="page-element">CTA Button</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-card">
+                    <div class="page-preview">
+                        <div class="page-mockup">
+                            <div class="mockup-header"></div>
+                            <div class="mockup-content">
+                                <div class="mockup-text">
+                                    <div class="mockup-line"></div>
+                                    <div class="mockup-line"></div>
+                                    <div class="mockup-line"></div>
+                                </div>
+                                <div class="mockup-form"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-info">
+                        <div class="page-name">Pricing Page</div>
+                        <div class="page-purpose">Convert trial to paid subscription</div>
+                        <div class="page-elements">
+                            <span class="page-element">Plan Comparison</span>
+                            <span class="page-element">Feature Matrix</span>
+                            <span class="page-element">FAQ</span>
+                            <span class="page-element">Guarantee</span>
+                            <span class="page-element">Testimonials</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conversion Flow -->
+        <section class="conversion-section">
+            <div class="section-header">
+                <h2>Conversion Flow</h2>
+            </div>
+
+            <div class="conversion-flow">
+                <div class="flow-step">
+                    <div class="flow-icon">👀</div>
+                    <div class="flow-title">Traffic</div>
+                    <div class="flow-conversion">10,000</div>
+                    <div class="flow-desc">Monthly visitors from all channels</div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">📧</div>
+                    <div class="flow-title">Lead</div>
+                    <div class="flow-conversion">30%</div>
+                    <div class="flow-desc">Email opt-in via lead magnet</div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">🧪</div>
+                    <div class="flow-title">Trial</div>
+                    <div class="flow-conversion">15%</div>
+                    <div class="flow-desc">Start free trial</div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">💳</div>
+                    <div class="flow-title">Customer</div>
+                    <div class="flow-conversion">25%</div>
+                    <div class="flow-desc">Convert to paid</div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">💎</div>
+                    <div class="flow-title">Retained</div>
+                    <div class="flow-conversion">95%</div>
+                    <div class="flow-desc">Monthly retention</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Value Ladder -->
+        <section class="value-ladder-section">
+            <div class="section-header">
+                <h2>Value Ladder</h2>
+                <span class="section-badge" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-yellow);">Revenue Optimization</span>
+            </div>
+
+            <div class="ladder-visual">
+                <div class="ladder-step">
+                    <div class="ladder-price">FREE</div>
+                    <div class="ladder-name">Lead Magnet</div>
+                    <div class="ladder-desc">7-Step Script Blueprint</div>
+                    <div class="ladder-features">
+                        <div class="ladder-feature">PDF download</div>
+                        <div class="ladder-feature">Hook templates</div>
+                        <div class="ladder-feature">Email course</div>
+                    </div>
+                </div>
+
+                <div class="ladder-step">
+                    <div class="ladder-price">$0</div>
+                    <div class="ladder-name">Free Trial</div>
+                    <div class="ladder-desc">3 scripts, 7 days</div>
+                    <div class="ladder-features">
+                        <div class="ladder-feature">Voice training</div>
+                        <div class="ladder-feature">3 script generations</div>
+                        <div class="ladder-feature">All templates</div>
+                        <div class="ladder-feature">No credit card</div>
+                    </div>
+                </div>
+
+                <div class="ladder-step">
+                    <div class="ladder-price">$29/mo</div>
+                    <div class="ladder-name">Creator Plan</div>
+                    <div class="ladder-desc">Weekly creators</div>
+                    <div class="ladder-features">
+                        <div class="ladder-feature">20 scripts/month</div>
+                        <div class="ladder-feature">Voice profile</div>
+                        <div class="ladder-feature">All templates</div>
+                        <div class="ladder-feature">Email support</div>
+                        <div class="ladder-feature">Hook library</div>
+                    </div>
+                </div>
+
+                <div class="ladder-step">
+                    <div class="ladder-price">$39/mo</div>
+                    <div class="ladder-name">Pro Plan</div>
+                    <div class="ladder-desc">Daily uploaders</div>
+                    <div class="ladder-features">
+                        <div class="ladder-feature">Unlimited scripts</div>
+                        <div class="ladder-feature">Priority support</div>
+                        <div class="ladder-feature">Batch generate</div>
+                        <div class="ladder-feature">API access</div>
+                        <div class="ladder-feature">Beta features</div>
+                        <div class="ladder-feature">Analytics integration</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="tech-section">
+            <div class="section-header">
+                <h2>Technology Stack</h2>
+                <span class="section-badge" style="background: rgba(139, 92, 246, 0.15); color: var(--accent-purple);">Essential Tools</span>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">📧</div>
+                    <div class="tech-name">Email Marketing</div>
+                    <div class="tech-tool">ConvertKit / Beehiiv</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">📊</div>
+                    <div class="tech-name">Analytics</div>
+                    <div class="tech-tool">Mixpanel + GA4</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">💳</div>
+                    <div class="tech-name">Payments</div>
+                    <div class="tech-tool">Stripe</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">📄</div>
+                    <div class="tech-name">Landing Pages</div>
+                    <div class="tech-tool">Framer / Webflow</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">💬</div>
+                    <div class="tech-name">Live Chat</div>
+                    <div class="tech-tool">Intercom / Crisp</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🧪</div>
+                    <div class="tech-name">A/B Testing</div>
+                    <div class="tech-tool">Optimizely</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Ready to Implement?</h2>
+            <p>Download the complete PDF with landing page copy, conversion tactics, and implementation timeline</p>
+            <a href="#" class="cta-button">
+                <span>Get Complete Funnel System</span>
+                <span>→</span>
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">Script<span>win</span></div>
+            <p>Sales Funnel System • Version 1.0</p>
+        </footer>
+    </div>
+</body>
+</html>

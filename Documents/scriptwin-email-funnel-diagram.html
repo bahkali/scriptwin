@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scriptwin Complete Email Funnel System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF4D4D;
+            --primary-light: #FF6B6B;
+            --secondary: #0F172A;
+            --tertiary: #1E293B;
+            --accent-green: #10B981;
+            --accent-blue: #3B82F6;
+            --accent-purple: #8B5CF6;
+            --accent-yellow: #F59E0B;
+            --accent-pink: #EC4899;
+            --accent-cyan: #06B6D4;
+            --accent-orange: #F97316;
+            --text-white: #F8FAFC;
+            --text-gray: #94A3B8;
+            --text-muted: #64748B;
+            --border: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--secondary) 0%, #1a1a2e 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 50px 40px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 77, 77, 0.12) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 77, 77, 0.15);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .section-badge {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Funnel Flow Diagram */
+        .funnel-diagram {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+            overflow-x: auto;
+        }
+
+        .funnel-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .funnel-stage {
+            background: var(--tertiary);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            min-width: 180px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .funnel-stage:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .funnel-stage.entry { border-color: var(--accent-green); }
+        .funnel-stage.nurture { border-color: var(--accent-blue); }
+        .funnel-stage.trial { border-color: var(--accent-purple); }
+        .funnel-stage.paid { border-color: var(--accent-yellow); }
+        .funnel-stage.retain { border-color: var(--accent-pink); }
+
+        .stage-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .stage-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stage-emails {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .funnel-arrow {
+            font-size: 24px;
+            color: var(--text-muted);
+        }
+
+        .funnel-arrow.down {
+            transform: rotate(90deg);
+        }
+
+        /* Sequence Cards Grid */
+        .sequences-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .sequence-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sequence-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .sequence-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .sequence-card.welcome .sequence-header { background: rgba(16, 185, 129, 0.1); border-bottom: 1px solid rgba(16, 185, 129, 0.2); }
+        .sequence-card.nurture .sequence-header { background: rgba(59, 130, 246, 0.1); border-bottom: 1px solid rgba(59, 130, 246, 0.2); }
+        .sequence-card.trial .sequence-header { background: rgba(139, 92, 246, 0.1); border-bottom: 1px solid rgba(139, 92, 246, 0.2); }
+        .sequence-card.upgrade .sequence-header { background: rgba(245, 158, 11, 0.1); border-bottom: 1px solid rgba(245, 158, 11, 0.2); }
+        .sequence-card.retention .sequence-header { background: rgba(236, 72, 153, 0.1); border-bottom: 1px solid rgba(236, 72, 153, 0.2); }
+        .sequence-card.winback .sequence-header { background: rgba(239, 68, 68, 0.1); border-bottom: 1px solid rgba(239, 68, 68, 0.2); }
+        .sequence-card.behavioral .sequence-header { background: rgba(6, 182, 212, 0.1); border-bottom: 1px solid rgba(6, 182, 212, 0.2); }
+
+        .sequence-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .sequence-card.welcome .sequence-icon { background: var(--accent-green); }
+        .sequence-card.nurture .sequence-icon { background: var(--accent-blue); }
+        .sequence-card.trial .sequence-icon { background: var(--accent-purple); }
+        .sequence-card.upgrade .sequence-icon { background: var(--accent-yellow); }
+        .sequence-card.retention .sequence-icon { background: var(--accent-pink); }
+        .sequence-card.winback .sequence-icon { background: #EF4444; }
+        .sequence-card.behavioral .sequence-icon { background: var(--accent-cyan); }
+
+        .sequence-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .sequence-info .trigger {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .sequence-body {
+            padding: 20px;
+        }
+
+        .sequence-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .sequence-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .meta-item .value {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .email-list {
+            background: var(--tertiary);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .email-list-title {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .email-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 11px;
+            color: var(--text-gray);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .email-item:last-child {
+            border-bottom: none;
+        }
+
+        .email-day {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+            min-width: 50px;
+        }
+
+        /* Behavioral Triggers Section */
+        .triggers-section {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .triggers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .trigger-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .trigger-card:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .trigger-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(6, 182, 212, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .trigger-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .trigger-action {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .trigger-sequence {
+            font-size: 11px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* Gift Strategy Section */
+        .gifts-section {
+            margin-bottom: 60px;
+        }
+
+        .gifts-timeline {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 40px;
+            padding: 0 20px;
+        }
+
+        .gifts-timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 60px;
+            right: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                var(--accent-green) 0%, 
+                var(--accent-blue) 33%, 
+                var(--accent-purple) 66%, 
+                var(--accent-yellow) 100%
+            );
+            border-radius: 2px;
+        }
+
+        .gift-stage {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 200px;
+        }
+
+        .gift-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+            border: 3px solid var(--secondary);
+        }
+
+        .gift-stage:nth-child(1) .gift-icon { background: var(--accent-green); }
+        .gift-stage:nth-child(2) .gift-icon { background: var(--accent-blue); }
+        .gift-stage:nth-child(3) .gift-icon { background: var(--accent-purple); }
+        .gift-stage:nth-child(4) .gift-icon { background: var(--accent-yellow); }
+
+        .gift-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .gift-items {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .gift-item {
+            font-size: 11px;
+            color: var(--text-gray);
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gift-item::before {
+            content: '🎁';
+            font-size: 10px;
+        }
+
+        /* Metrics Dashboard */
+        .metrics-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .metric-card {
+            background: var(--tertiary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metric-benchmark {
+            font-size: 10px;
+            color: var(--text-gray);
+            margin-top: 4px;
+        }
+
+        /* Implementation Timeline */
+        .implementation-section {
+            margin-bottom: 60px;
+        }
+
+        .impl-timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .impl-phase {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .impl-phase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .impl-phase:nth-child(1)::before { background: var(--accent-green); }
+        .impl-phase:nth-child(2)::before { background: var(--accent-blue); }
+        .impl-phase:nth-child(3)::before { background: var(--accent-purple); }
+        .impl-phase:nth-child(4)::before { background: var(--accent-yellow); }
+
+        .impl-week {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .impl-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .impl-tasks {
+            list-style: none;
+        }
+
+        .impl-tasks li {
+            font-size: 12px;
+            color: var(--text-gray);
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .impl-tasks li:last-child {
+            border-bottom: none;
+        }
+
+        .impl-tasks li::before {
+            content: '☐';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: var(--tertiary);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 77, 77, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 77, 77, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255, 77, 77, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand span {
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sequences-grid { grid-template-columns: repeat(2, 1fr); }
+            .triggers-grid { grid-template-columns: repeat(2, 1fr); }
+            .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+            .impl-timeline { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .sequences-grid { grid-template-columns: 1fr; }
+            .triggers-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .impl-timeline { grid-template-columns: 1fr; }
+            .gifts-timeline { flex-direction: column; gap: 30px; }
+            .gifts-timeline::before { display: none; }
+            h1 { font-size: 32px; }
+            .stats-bar { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="badge">📧 Complete Email System</div>
+            <h1>Scriptwin <span>Email Funnel</span></h1>
+            <p class="subtitle">End-to-end email automation system covering the entire customer journey from lead capture to retention and win-back</p>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Sequences</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">47</div>
+                <div class="stat-label">Total Emails</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Triggers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Gifts/Bonuses</div>
+            </div>
+        </div>
+
+        <!-- Funnel Flow Diagram -->
+        <section class="funnel-diagram">
+            <div class="section-header">
+                <h2>Customer Journey Flow</h2>
+            </div>
+            
+            <div class="funnel-row">
+                <div class="funnel-stage entry">
+                    <div class="stage-icon">🎯</div>
+                    <div class="stage-title">Entry Points</div>
+                    <div class="stage-emails">Lead Magnet, Website, Ads</div>
+                </div>
+                <div class="funnel-arrow">→</div>
+                <div class="funnel-stage nurture">
+                    <div class="stage-icon">📬</div>
+                    <div class="stage-title">Nurture Sequence</div>
+                    <div class="stage-emails">10 emails / 14 days</div>
+                </div>
+                <div class="funnel-arrow">→</div>
+                <div class="funnel-stage trial">
+                    <div class="stage-icon">🧪</div>
+                    <div class="stage-title">Trial Onboarding</div>
+                    <div class="stage-emails">7 emails / 7 days</div>
+                </div>
+                <div class="funnel-arrow">→</div>
+                <div class="funnel-stage paid">
+                    <div class="stage-icon">💳</div>
+                    <div class="stage-title">Paid Customer</div>
+                    <div class="stage-emails">5 emails onboarding</div>
+                </div>
+                <div class="funnel-arrow">→</div>
+                <div class="funnel-stage retain">
+                    <div class="stage-icon">💎</div>
+                    <div class="stage-title">Retention</div>
+                    <div class="stage-emails">Ongoing engagement</div>
+                </div>
+            </div>
+
+            <div class="funnel-row" style="margin-top: 40px;">
+                <div class="funnel-stage behavioral" style="border-color: var(--accent-cyan);">
+                    <div class="stage-icon">⚡</div>
+                    <div class="stage-title">Behavioral Triggers</div>
+                    <div class="stage-emails">12 trigger points</div>
+                </div>
+                <div class="funnel-arrow">↔</div>
+                <div class="funnel-stage" style="border-color: var(--accent-orange);">
+                    <div class="stage-icon">⬆️</div>
+                    <div class="stage-title">Upgrade Sequences</div>
+                    <div class="stage-emails">Creator → Pro</div>
+                </div>
+                <div class="funnel-arrow">↔</div>
+                <div class="funnel-stage winback" style="border-color: #EF4444;">
+                    <div class="stage-icon">🔄</div>
+                    <div class="stage-title">Win-Back</div>
+                    <div class="stage-emails">Churned customers</div>
+                </div>
+                <div class="funnel-arrow">↔</div>
+                <div class="funnel-stage" style="border-color: var(--accent-pink);">
+                    <div class="stage-icon">💤</div>
+                    <div class="stage-title">Re-Engagement</div>
+                    <div class="stage-emails">Inactive users</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Sequences Grid -->
+        <section>
+            <div class="section-header">
+                <h2>Email Sequences</h2>
+                <span class="section-badge" style="background: rgba(255, 77, 77, 0.15); color: var(--primary);">8 Sequences</span>
+            </div>
+
+            <div class="sequences-grid">
+                <!-- Welcome/Nurture Sequence -->
+                <div class="sequence-card nurture">
+                    <div class="sequence-header">
+                        <div class="sequence-icon">📬</div>
+                        <div class="sequence-info">
+                            <h3>Lead Nurture Sequence</h3>
+                            <div class="trigger">Trigger: Lead magnet download</div>
+                        </div>
+                    </div>
+                    <div class="sequence-body">
+                        <p class="sequence-desc">Convert lead magnet downloaders into trial users through value-first content and gradual product introduction.</p>
+                        <div class="sequence-meta">
+                            <div class="meta-item">📧 <span class="value">10 emails</span></div>
+                            <div class="meta-item">⏱️ <span class="value">14 days</span></div>
+                        </div>
+                        <div class="email-list">
+                            <div class="email-list-title">Email Flow</div>
+                            <div class="email-item"><span class="email-day">Day 0</span> Welcome + Delivery</div>
+                            <div class="email-item"><span class="email-day">Day 1</span> Quick Win</div>
+                            <div class="email-item"><span class="email-day">Day 3</span> Problem Deep-Dive</div>
+                            <div class="email-item"><span class="email-day">Day 5</span> Why AI Fails</div>
+                            <div class="email-item"><span class="email-day">Day 7-14</span> Solution → Convert</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trial Onboarding -->
+                <div class="sequence-card trial">
+                    <div class="sequence-header">
+                        <div class="sequence-icon">🧪</div>
+                        <div class="sequence-info">
+                            <h3>Trial Onboarding</h3>
+                            <div class="trigger">Trigger: Starts free trial</div>
+                        </div>
+                    </div>
+                    <div class="sequence-body">
+                        <p class="sequence-desc">Guide trial users to their "aha moment" - generating their first voice-matched script within 48 hours.</p>
+                        <div class="sequence-meta">
+                            <div class="meta-item">📧 <span class="value">7 emails</span></div>
+                            <div class="meta-item">⏱️ <span class="value">7 days</span></div>
+                        </div>
+                        <div class="email-list">
+                            <div class="email-list-title">Email Flow</div>
+                            <div class="email-item"><span class="email-day">Day 0</span> Welcome + Quick Start</div>
+                            <div class="email-item"><span class="email-day">Day 1</span> Voice Training Guide</div>
+                            <div class="email-item"><span class="email-day">Day 2</span> First Script Check-in</div>
+                            <div class="email-item"><span class="email-day">Day 4</span> Pro Tips</div>
+                            <div class="email-item"><span class="email-day">Day 6-7</span> Trial Ending</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Customer Onboarding -->
+                <div class="sequence-card welcome">
+                    <div class="sequence-header">
+                        <div class="sequence-icon">🎉</div>
+                        <div class="sequence-info">
+                            <h3>Customer Onboarding</h3>
+                            <div class="trigger">Trigger: Converts to paid</div>
+                        </div>
+                    </div>
+                    <div class="sequence-body">
+                        <p class="sequence-desc">Welcome new paying customers and ensure they get maximum value from Scriptwin in their first month.</p>
+                        <div class="sequence-meta">
+                            <div class="meta-item">📧 <span class="value">5 emails</span></div>
+                            <div class="meta-item">⏱️ <span class="value">14 days</span></div>
+                        </div>
+                        <div class="email-list">
+                            <div class="email-list-title">Email Flow</div>
+                            <div class="email-item"><span class="email-day">Day 0</span> Welcome + Resources</div>
+                            <div class="email-item"><span class="email-day">Day 3</span> Advanced Features</div>
+                            <div class="email-item"><span class="email-day">Day 7</span> Success Check-in</div>
+                            <div class="email-item"><span class="email-day">Day 14</span> Pro Tips + Community</div>
+                            <div class="email-item"><span class="email-day">Day 21</span> Referral Ask</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upgrade Sequence -->
+                <div class="sequence-card upgrade">
+                    <div class="sequence-header">
+                        <div class="sequence-icon">⬆️</div>
+                        <div class="sequence-info">
+                            <h3>Upgrade Sequence</h3>
+                            <div class="trigger">Trigger: Hits usage limit</div>
+                        </div>
+                    </div>
+                    <div class="sequence-body">
+                        <p class="sequence-desc">Convert Creator plan users to Pro when they hit script limits or show high engagement.</p>
+                        <div class="sequence-meta">
+                            <div class="meta-item">📧 <span class="value">5 emails</span></div>
+                            <div class="meta-item">⏱️ <span class="value">10 days</span></div>
+                        </div>
+                        <div class="email-list">
+                            <div class="email-list-title">Email Flow</div>
+                            <div class="email-item"><span class="email-day">Day 0</span> Limit Notification</div>
+                            <div class="email-item"><span class="email-day">Day 2</span> Pro Benefits</div>
+                            <div class="email-item"><span class="email-day">Day 4</span> ROI Calculator</div>
+                            <div class="email-item"><span class="email-day">Day 7</span> Limited Offer</div>
+                            <div class="email-item"><span class="email-day">Day 10</span> Final Chance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retention Sequence -->
+                <div class="sequence-card retention">
+                    <div class="sequence-header">
+                        <div class="sequence-icon">💎</div>
+                        <div class="sequence-info">
+                            <h3>Retention Sequence</h3>
+                            <div class="trigger">Trigger: Monthly engagement</div>
+                        </div>
+                    </div>
+                    <div class="sequence-body">
+                        <p class="sequence-desc">Keep paying customers engaged with tips, updates, and celebration of their progress.</p>
+                        <div class="sequence-meta">
+                            <div class="meta-item">📧 <span class="value">4 emails/month</span></div>
+                            <div class="meta-item">⏱️ <span class="value">Ongoing</span></div>
+                        </div>
+                        <div class="email-list">
+                            <div class="email-list-title">Monthly Flow</div>
+                            <div class="email-item"><span class="email-day">Week 1</span> Monthly Stats</div>
+                            <div class="email-item"><span class="email-day">Week 2</span> Pro Tip</div>
+                            <div class="email-item"><span class="email-day">Week 3</span> Feature Spotlight</div>
+                            <div class="email-item"><span class="email-day">Week 4</span> Community/Updates</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Re-engagement Sequence -->
+                <div class="sequence-card behavioral">
+                    <div class="sequence-header">
+                        <div class="sequence-icon">💤</div>
+                        <div class="sequence-info">
+                            <h3>Re-Engagement</h3>
+                            <div class="trigger">Trigger: No login 14+ days</div>
+                        </div>
+                    </div>
+                    <div class="sequence-body">
+                        <p class="sequence-desc">Bring back inactive users before they churn with value reminders and special offers.</p>
+                        <div class="sequence-meta">
+                            <div class="meta-item">📧 <span class="value">4 emails</span></div>
+                            <div class="meta-item">⏱️ <span class="value">14 days</span></div>
+                        </div>
+                        <div class="email-list">
+                            <div class="email-list-title">Email Flow</div>
+                            <div class="email-item"><span class="email-day">Day 14</span> We Miss You</div>
+                            <div class="email-item"><span class="email-day">Day 18</span> What's New</div>
+                            <div class="email-item"><span class="email-day">Day 21</span> Special Offer</div>
+                            <div class="email-item"><span class="email-day">Day 28</span> Last Chance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Win-Back Sequence -->
+                <div class="sequence-card winback">
+                    <div class="sequence-header">
+                        <div class="sequence-icon">🔄</div>
+                        <div class="sequence-info">
+                            <h3>Win-Back Sequence</h3>
+                            <div class="trigger">Trigger: Cancellation</div>
+                        </div>
+                    </div>
+                    <div class="sequence-body">
+                        <p class="sequence-desc">Attempt to recover churned customers with feedback requests and comeback offers.</p>
+                        <div class="sequence-meta">
+                            <div class="meta-item">📧 <span class="value">5 emails</span></div>
+                            <div class="meta-item">⏱️ <span class="value">30 days</span></div>
+                        </div>
+                        <div class="email-list">
+                            <div class="email-list-title">Email Flow</div>
+                            <div class="email-item"><span class="email-day">Day 0</span> Confirmation + Survey</div>
+                            <div class="email-item"><span class="email-day">Day 7</span> Feedback Follow-up</div>
+                            <div class="email-item"><span class="email-day">Day 14</span> What's Changed</div>
+                            <div class="email-item"><span class="email-day">Day 21</span> Comeback Offer</div>
+                            <div class="email-item"><span class="email-day">Day 30</span> Final Reach-out</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trial Expiring -->
+                <div class="sequence-card trial">
+                    <div class="sequence-header">
+                        <div class="sequence-icon">⏰</div>
+                        <div class="sequence-info">
+                            <h3>Trial Expiring</h3>
+                            <div class="trigger">Trigger: 3 days before trial ends</div>
+                        </div>
+                    </div>
+                    <div class="sequence-body">
+                        <p class="sequence-desc">Convert trial users before their free period ends with urgency and value reminders.</p>
+                        <div class="sequence-meta">
+                            <div class="meta-item">📧 <span class="value">4 emails</span></div>
+                            <div class="meta-item">⏱️ <span class="value">4 days</span></div>
+                        </div>
+                        <div class="email-list">
+                            <div class="email-list-title">Email Flow</div>
+                            <div class="email-item"><span class="email-day">Day -3</span> Trial Reminder</div>
+                            <div class="email-item"><span class="email-day">Day -1</span> Final Day Warning</div>
+                            <div class="email-item"><span class="email-day">Day 0</span> Expires Today</div>
+                            <div class="email-item"><span class="email-day">Day +1</span> Trial Ended</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Behavioral Triggers -->
+        <section class="triggers-section">
+            <div class="section-header">
+                <h2>Behavioral Triggers</h2>
+                <span class="section-badge" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan);">12 Triggers</span>
+            </div>
+
+            <div class="triggers-grid">
+                <div class="trigger-card">
+                    <div class="trigger-icon">💰</div>
+                    <div class="trigger-name">Pricing Page Visit</div>
+                    <div class="trigger-action">Viewed pricing, didn't convert</div>
+                    <div class="trigger-sequence">→ Pricing Follow-up (3 emails)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">🎯</div>
+                    <div class="trigger-name">Feature Page Browse</div>
+                    <div class="trigger-action">Explored specific features</div>
+                    <div class="trigger-sequence">→ Feature Deep-dive (2 emails)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">📝</div>
+                    <div class="trigger-name">First Script Generated</div>
+                    <div class="trigger-action">Completed first script in trial</div>
+                    <div class="trigger-sequence">→ Celebration + Tips (1 email)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">🎤</div>
+                    <div class="trigger-name">Voice Profile Complete</div>
+                    <div class="trigger-action">Finished voice training</div>
+                    <div class="trigger-sequence">→ Advanced Guide (1 email)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">🚫</div>
+                    <div class="trigger-name">Script Limit Hit</div>
+                    <div class="trigger-action">Used all monthly scripts</div>
+                    <div class="trigger-sequence">→ Upgrade Sequence (5 emails)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">⭐</div>
+                    <div class="trigger-name">High Engagement</div>
+                    <div class="trigger-action">10+ scripts in a month</div>
+                    <div class="trigger-sequence">→ Power User Recognition (1 email)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">❓</div>
+                    <div class="trigger-name">Support Page Visit</div>
+                    <div class="trigger-action">Viewed help docs multiple times</div>
+                    <div class="trigger-sequence">→ Check-in + Help (1 email)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">🚪</div>
+                    <div class="trigger-name">Cancel Button Click</div>
+                    <div class="trigger-action">Started cancellation flow</div>
+                    <div class="trigger-sequence">→ Save Attempt (1 email)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">💳</div>
+                    <div class="trigger-name">Payment Failed</div>
+                    <div class="trigger-action">Card declined</div>
+                    <div class="trigger-sequence">→ Payment Recovery (3 emails)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">🎂</div>
+                    <div class="trigger-name">Account Anniversary</div>
+                    <div class="trigger-action">1 year as customer</div>
+                    <div class="trigger-sequence">→ Celebration + Gift (1 email)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">📊</div>
+                    <div class="trigger-name">Milestone Reached</div>
+                    <div class="trigger-action">50/100/500 scripts created</div>
+                    <div class="trigger-sequence">→ Achievement Celebration (1 email)</div>
+                </div>
+
+                <div class="trigger-card">
+                    <div class="trigger-icon">🔗</div>
+                    <div class="trigger-name">Referral Link Created</div>
+                    <div class="trigger-action">Generated referral link</div>
+                    <div class="trigger-sequence">→ Referral Tips (2 emails)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gift Strategy -->
+        <section class="gifts-section">
+            <div class="section-header">
+                <h2>Gift & Bonus Strategy</h2>
+                <span class="section-badge" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-yellow);">6 Gifts</span>
+            </div>
+
+            <div class="gifts-timeline">
+                <div class="gift-stage">
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-title">Welcome Gifts</div>
+                    <div class="gift-items">
+                        <div class="gift-item">7-Step Script Blueprint</div>
+                        <div class="gift-item">Hook Templates Pack</div>
+                        <div class="gift-item">Voice Capture Worksheet</div>
+                    </div>
+                </div>
+
+                <div class="gift-stage">
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-title">Trial Bonuses</div>
+                    <div class="gift-items">
+                        <div class="gift-item">Extra 2 scripts (Day 3)</div>
+                        <div class="gift-item">Pro templates preview</div>
+                        <div class="gift-item">1:1 onboarding call</div>
+                    </div>
+                </div>
+
+                <div class="gift-stage">
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-title">Upgrade Incentives</div>
+                    <div class="gift-items">
+                        <div class="gift-item">First month 40% off</div>
+                        <div class="gift-item">Bonus 10 scripts</div>
+                        <div class="gift-item">Priority support</div>
+                    </div>
+                </div>
+
+                <div class="gift-stage">
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-title">Loyalty Rewards</div>
+                    <div class="gift-items">
+                        <div class="gift-item">Anniversary discount</div>
+                        <div class="gift-item">Milestone badges</div>
+                        <div class="gift-item">Beta feature access</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics Dashboard -->
+        <section class="metrics-section">
+            <div class="section-header">
+                <h2>Target Performance Metrics</h2>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Open Rate</div>
+                    <div class="metric-value">45%+</div>
+                    <div class="metric-benchmark">Industry: 21%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Click Rate</div>
+                    <div class="metric-value">8%+</div>
+                    <div class="metric-benchmark">Industry: 2.5%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Trial → Paid</div>
+                    <div class="metric-value">25%+</div>
+                    <div class="metric-benchmark">SaaS avg: 15%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Monthly Churn</div>
+                    <div class="metric-value">&lt;5%</div>
+                    <div class="metric-benchmark">SaaS avg: 7%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Win-Back Rate</div>
+                    <div class="metric-value">15%+</div>
+                    <div class="metric-benchmark">Industry: 10%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">NPS Score</div>
+                    <div class="metric-value">50+</div>
+                    <div class="metric-benchmark">SaaS avg: 31</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementation Timeline -->
+        <section class="implementation-section">
+            <div class="section-header">
+                <h2>Implementation Timeline</h2>
+            </div>
+
+            <div class="impl-timeline">
+                <div class="impl-phase">
+                    <div class="impl-week">Week 1</div>
+                    <div class="impl-title">Foundation</div>
+                    <ul class="impl-tasks">
+                        <li>Set up ESP (ConvertKit/Beehiiv)</li>
+                        <li>Create tags and segments</li>
+                        <li>Build lead nurture sequence</li>
+                        <li>Configure welcome automation</li>
+                    </ul>
+                </div>
+
+                <div class="impl-phase">
+                    <div class="impl-week">Week 2</div>
+                    <div class="impl-title">Trial & Onboarding</div>
+                    <ul class="impl-tasks">
+                        <li>Build trial onboarding sequence</li>
+                        <li>Create trial expiring sequence</li>
+                        <li>Set up customer onboarding</li>
+                        <li>Configure product triggers</li>
+                    </ul>
+                </div>
+
+                <div class="impl-phase">
+                    <div class="impl-week">Week 3</div>
+                    <div class="impl-title">Behavioral Triggers</div>
+                    <ul class="impl-tasks">
+                        <li>Implement pricing page trigger</li>
+                        <li>Build upgrade sequence</li>
+                        <li>Create milestone emails</li>
+                        <li>Set up payment failed flow</li>
+                    </ul>
+                </div>
+
+                <div class="impl-phase">
+                    <div class="impl-week">Week 4</div>
+                    <div class="impl-title">Retention & Win-Back</div>
+                    <ul class="impl-tasks">
+                        <li>Build retention sequence</li>
+                        <li>Create re-engagement flow</li>
+                        <li>Build win-back sequence</li>
+                        <li>Test all automations</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Ready to Implement?</h2>
+            <p>Download the complete PDF with full email copy for all 47 emails and technical setup guide</p>
+            <a href="#" class="cta-button">
+                <span>Get Complete Funnel Copy</span>
+                <span>→</span>
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">Script<span>win</span></div>
+            <p>Complete Email Funnel System • Version 1.0</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 7-Step Script Blueprint | Scriptwin</title>
+    <meta name="description" content="Write YouTube scripts 3x faster. Get the free blueprint used by 500+ creators.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="The 7-Step Script Blueprint">
+    <meta property="og:description" content="I went from 8-hour scripts to 2 hours. Now I'm giving away the exact system.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .tslp {
+            background: white;
+            border-radius: 20px;
+            max-width: 680px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tslp-inner {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+        }
+
+        @media (max-width: 640px) {
+            .tslp-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Photo Section */
+        .tslp-photo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 25px;
+            position: relative;
+        }
+
+        @media (max-width: 640px) {
+            .tslp-photo {
+                padding: 30px 20px;
+            }
+        }
+
+        .founder-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            margin-bottom: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border: 5px solid white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @media (max-width: 640px) {
+            .founder-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 42px;
+            }
+        }
+
+        .founder-name {
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .founder-title {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .quirky-badge {
+            position: absolute;
+            bottom: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 640px) {
+            .quirky-badge {
+                position: static;
+                margin-top: 16px;
+            }
+        }
+
+        /* Copy Section */
+        .tslp-copy {
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @media (max-width: 640px) {
+            .tslp-copy {
+                padding: 30px 25px;
+            }
+        }
+
+        .intro-line {
+            font-size: 14px;
+            color: #6B7280;
+            margin-bottom: 6px;
+        }
+
+        .headline {
+            font-size: 26px;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 640px) {
+            .headline {
+                font-size: 22px;
+            }
+        }
+
+        .social-proof {
+            font-size: 14px;
+            color: #6B7280;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .social-proof strong {
+            color: #FF4D4D;
+            font-weight: 700;
+        }
+
+        .benefits {
+            list-style: none;
+            margin-bottom: 22px;
+        }
+
+        .benefits li {
+            font-size: 14px;
+            color: #374151;
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10B981;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .cta-text {
+            font-size: 13px;
+            color: #6B7280;
+            margin-bottom: 12px;
+        }
+
+        .cta-text em {
+            font-style: normal;
+            color: #9CA3AF;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .email-form {
+                flex-direction: column;
+            }
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .email-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        .email-input::placeholder {
+            color: #9CA3AF;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #FF4D4D 0%, #FF6B6B 100%);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.35);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 77, 77, 0.45);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success State */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .success-message h3 {
+            color: #10B981;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .success-message p {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        /* Loading State */
+        .submit-btn.loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .submit-btn.loading::after {
+            content: '...';
+            animation: dots 1s infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background: #F9FAFB;
+            padding: 12px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 11px;
+            color: #9CA3AF;
+            border-top: 1px solid #F3F4F6;
+        }
+
+        @media (max-width: 640px) {
+            .trust-bar {
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trust-item span {
+            color: #10B981;
+        }
+    </style>
+</head>
+<body>
+    <div class="tslp">
+        <div class="tslp-inner">
+            <!-- Photo Side -->
+            <div class="tslp-photo">
+                <div class="founder-avatar">👨‍💻</div>
+                <div class="founder-name">Alex Chen</div>
+                <div class="founder-title">Founder, Scriptwin</div>
+                <div class="quirky-badge">🎬 Former YouTuber</div>
+            </div>
+
+            <!-- Copy Side -->
+            <div class="tslp-copy">
+                <div id="form-container">
+                    <p class="intro-line">Hi, I'm Alex and this is:</p>
+                    <h1 class="headline">The 7-Step Script Blueprint</h1>
+                    <p class="social-proof">I went from <strong>8-hour scripts to 2 hours</strong>. Now I'm giving away the exact system.</p>
+                    <ul class="benefits">
+                        <li>The P-P-P Hook Formula</li>
+                        <li>Voice capture worksheet</li>
+                        <li>3 proven script templates</li>
+                    </ul>
+                    <p class="cta-text">Get the blueprint <em>(free for now, not forever)</em></p>
+                    <form class="email-form" id="signup-form">
+                        <input type="email" class="email-input" id="email" placeholder="your@email.com" required>
+                        <button type="submit" class="submit-btn" id="submit-btn">Get It Free</button>
+                    </form>
+                </div>
+                
+                <div class="success-message" id="success-message">
+                    <div class="icon">🎉</div>
+                    <h3>You're in!</h3>
+                    <p>Check your email for the blueprint.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trust Bar -->
+        <div class="trust-bar">
+            <div class="trust-item"><span>✓</span> No spam, ever</div>
+            <div class="trust-item"><span>✓</span> Unsubscribe anytime</div>
+            <div class="trust-item"><span>✓</span> 500+ creators trust us</div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('signup-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const formContainer = document.getElementById('form-container');
+        const successMessage = document.getElementById('success-message');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            
+            // Add loading state
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'Sending';
+            
+            // Simulate API call (replace with actual endpoint)
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            // Show success
+            formContainer.style.display = 'none';
+            successMessage.classList.add('show');
+            
+            // Track conversion (replace with your analytics)
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'sign_up', {
+                    'event_category': 'engagement',
+                    'event_label': 'blueprint_download'
+                });
+            }
+            
+            console.log('Email captured:', email);
+        });
+    </script>
+
+    <!-- Analytics (add your tracking codes here) -->
+    <!-- Google Analytics -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR-GA-ID"></script> -->
+</body>
+</html>

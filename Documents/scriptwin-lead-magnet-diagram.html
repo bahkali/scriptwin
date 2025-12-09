@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scriptwin Lead Magnet Blueprint</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF4D4D;
+            --primary-dark: #E63946;
+            --secondary: #1A1A2E;
+            --accent: #FFD93D;
+            --text-light: #F8F9FA;
+            --text-muted: #A0A0B0;
+            --gradient-1: linear-gradient(135deg, #FF4D4D 0%, #FF8A5B 100%);
+            --gradient-2: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            --gradient-3: linear-gradient(135deg, #FFD93D 0%, #FF6B6B 100%);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--secondary);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 77, 77, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Lead Magnet Hero Section */
+        .lead-magnet-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 100px;
+            align-items: center;
+        }
+
+        .lead-magnet-preview {
+            position: relative;
+        }
+
+        .preview-card {
+            background: linear-gradient(145deg, #2A2A4A 0%, #1A1A2E 100%);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .preview-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+
+        .preview-card::after {
+            content: 'FREE DOWNLOAD';
+            position: absolute;
+            top: 30px;
+            right: -35px;
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 8px 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transform: rotate(45deg);
+        }
+
+        .preview-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 36px;
+        }
+
+        .preview-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .preview-subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .preview-features {
+            list-style: none;
+        }
+
+        .preview-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 15px;
+        }
+
+        .preview-features li:last-child {
+            border-bottom: none;
+        }
+
+        .preview-features .check {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 77, 77, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .lead-magnet-info h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .lead-magnet-info p {
+            color: var(--text-muted);
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Funnel Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .funnel-container {
+            position: relative;
+            margin-bottom: 100px;
+        }
+
+        .funnel-stages {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .funnel-stages::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), #4ECDC4, #45B7D1);
+            border-radius: 2px;
+            z-index: 0;
+        }
+
+        .funnel-stage {
+            flex: 1;
+            max-width: 220px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stage-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .stage-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .stage-1 .stage-icon {
+            background: linear-gradient(135deg, #FF4D4D, #FF6B6B);
+            box-shadow: 0 20px 40px rgba(255, 77, 77, 0.3);
+        }
+
+        .stage-2 .stage-icon {
+            background: linear-gradient(135deg, #FFD93D, #FFE066);
+            box-shadow: 0 20px 40px rgba(255, 217, 61, 0.3);
+        }
+
+        .stage-3 .stage-icon {
+            background: linear-gradient(135deg, #4ECDC4, #6EE7DE);
+            box-shadow: 0 20px 40px rgba(78, 205, 196, 0.3);
+        }
+
+        .stage-4 .stage-icon {
+            background: linear-gradient(135deg, #45B7D1, #5BC9E3);
+            box-shadow: 0 20px 40px rgba(69, 183, 209, 0.3);
+        }
+
+        .stage-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 32px;
+            height: 32px;
+            background: var(--secondary);
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .stage-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .stage-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .stage-metric {
+            margin-top: 12px;
+            font-size: 13px;
+            padding: 6px 16px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Content Outline */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .content-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            right: 24px;
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .content-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .content-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card-items {
+            list-style: none;
+        }
+
+        .card-items li {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-items li:last-child {
+            border-bottom: none;
+        }
+
+        .card-items li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Distribution Channels */
+        .channels-section {
+            background: linear-gradient(145deg, rgba(255, 77, 77, 0.05), rgba(255, 217, 61, 0.05));
+            border-radius: 30px;
+            padding: 60px;
+            margin-bottom: 100px;
+            border: 1px solid var(--border-color);
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .channel-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .channel-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .channel-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .channel-reddit { background: linear-gradient(135deg, #FF4500, #FF5722); }
+        .channel-discord { background: linear-gradient(135deg, #5865F2, #7289DA); }
+        .channel-twitter { background: linear-gradient(135deg, #1DA1F2, #4FC3F7); }
+        .channel-email { background: linear-gradient(135deg, #34A853, #4CAF50); }
+
+        .channel-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .channel-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .channel-reach {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Metrics Dashboard */
+        .metrics-section {
+            margin-bottom: 80px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(255, 77, 77, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .metric-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .metric-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .metric-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 3px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 40px;
+            background: var(--gradient-2);
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 77, 77, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .cta-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gradient-1);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(255, 77, 77, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px rgba(255, 77, 77, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .footer-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .lead-magnet-hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .channels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .funnel-stages {
+                flex-wrap: wrap;
+                gap: 40px;
+                justify-content: center;
+            }
+            
+            .funnel-stages::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .channels-section {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="badge">Lead Magnet Blueprint</div>
+            <h1>The <span>YouTube Script Speed</span> System</h1>
+            <p class="subtitle">Complete lead magnet strategy to capture burnt-out YouTube creators and convert them into Scriptwin customers</p>
+        </header>
+
+        <!-- Lead Magnet Preview -->
+        <section class="lead-magnet-hero">
+            <div class="lead-magnet-preview">
+                <div class="preview-card float">
+                    <div class="preview-icon">📝</div>
+                    <h3 class="preview-title">The 7-Step Script Blueprint</h3>
+                    <p class="preview-subtitle">Write YouTube scripts 3x faster without losing your authentic voice</p>
+                    <ul class="preview-features">
+                        <li>
+                            <span class="check">✓</span>
+                            <span>The HOOK Framework (stop losing viewers in 30 seconds)</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Voice Capture Worksheet (find YOUR unique style)</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Script Structure Templates (3 proven formats)</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Retention Boosters Checklist (keep them watching)</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Time-Saving AI Prompts (bonus section)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lead-magnet-info">
+                <h2>Why This Lead Magnet Works</h2>
+                <p>This solves the immediate pain (slow scriptwriting) while introducing the deeper problem (voice consistency) that Scriptwin solves. Creators get instant value and realize they need a real solution.</p>
+                
+                <div class="stats-row">
+                    <div class="stat">
+                        <div class="stat-value">6-10</div>
+                        <div class="stat-label">Hours/Week on Scripts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">174K+</div>
+                        <div class="stat-label">Creators Seeking Help</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">9/10</div>
+                        <div class="stat-label">Pain Score</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Funnel Section -->
+        <section class="funnel-container">
+            <div class="section-title">
+                <h2>The Lead Magnet Funnel</h2>
+                <p>From cold traffic to paying customer in 4 stages</p>
+            </div>
+
+            <div class="funnel-stages">
+                <div class="funnel-stage stage-1">
+                    <div class="stage-icon">
+                        🎯
+                        <span class="stage-number" style="color: #FF4D4D;">1</span>
+                    </div>
+                    <h4 class="stage-title">ATTRACT</h4>
+                    <p class="stage-desc">Reddit/Discord posts, value content, pain-point hooks</p>
+                    <span class="stage-metric">1,000+ impressions/week</span>
+                </div>
+
+                <div class="funnel-stage stage-2">
+                    <div class="stage-icon">
+                        📥
+                        <span class="stage-number" style="color: #FFD93D;">2</span>
+                    </div>
+                    <h4 class="stage-title">CAPTURE</h4>
+                    <p class="stage-desc">Landing page opt-in, free blueprint download</p>
+                    <span class="stage-metric">25-35% conversion rate</span>
+                </div>
+
+                <div class="funnel-stage stage-3">
+                    <div class="stage-icon">
+                        💌
+                        <span class="stage-number" style="color: #4ECDC4;">3</span>
+                    </div>
+                    <h4 class="stage-title">NURTURE</h4>
+                    <p class="stage-desc">Email sequence, implementation tips, case studies</p>
+                    <span class="stage-metric">40%+ open rate</span>
+                </div>
+
+                <div class="funnel-stage stage-4">
+                    <div class="stage-icon">
+                        🚀
+                        <span class="stage-number" style="color: #45B7D1;">4</span>
+                    </div>
+                    <h4 class="stage-title">CONVERT</h4>
+                    <p class="stage-desc">Free trial offer, testimonials, urgency</p>
+                    <span class="stage-metric">10-15% to trial</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Outline -->
+        <section>
+            <div class="section-title">
+                <h2>Lead Magnet Content Structure</h2>
+                <p>What's inside the 7-Step Script Blueprint</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <span class="card-number">01</span>
+                    <div class="card-icon">🎣</div>
+                    <h3>The HOOK Framework</h3>
+                    <p>Stop losing 70% of viewers in the first 30 seconds</p>
+                    <ul class="card-items">
+                        <li>5 hook templates that work</li>
+                        <li>Pattern interrupt techniques</li>
+                        <li>Promise-preview-proof formula</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <span class="card-number">02</span>
+                    <div class="card-icon">🎭</div>
+                    <h3>Voice Capture Worksheet</h3>
+                    <p>Identify what makes YOUR voice unique</p>
+                    <ul class="card-items">
+                        <li>Signature phrase finder</li>
+                        <li>Speaking rhythm analysis</li>
+                        <li>Personality trait mapping</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <span class="card-number">03</span>
+                    <div class="card-icon">📐</div>
+                    <h3>Script Structure Templates</h3>
+                    <p>3 proven formats for educational content</p>
+                    <ul class="card-items">
+                        <li>Tutorial format (step-by-step)</li>
+                        <li>Listicle format (top 10 style)</li>
+                        <li>Story format (narrative arc)</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <span class="card-number">04</span>
+                    <div class="card-icon">📊</div>
+                    <h3>Retention Boosters</h3>
+                    <p>Keep viewers watching until the end</p>
+                    <ul class="card-items">
+                        <li>Open loop techniques</li>
+                        <li>Pattern breaks every 2 mins</li>
+                        <li>Strategic preview placement</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <span class="card-number">05</span>
+                    <div class="card-icon">⚡</div>
+                    <h3>Speed Writing System</h3>
+                    <p>Go from idea to script in 2 hours (not 8)</p>
+                    <ul class="card-items">
+                        <li>Research sprint method</li>
+                        <li>Outline-first approach</li>
+                        <li>Editing shortcuts</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <span class="card-number">06</span>
+                    <div class="card-icon">🤖</div>
+                    <h3>AI Prompt Bonus</h3>
+                    <p>Use AI without sounding robotic (Scriptwin teaser)</p>
+                    <ul class="card-items">
+                        <li>Voice-preserving prompts</li>
+                        <li>Research assistance</li>
+                        <li>"Why this takes hours" → CTA</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Distribution Channels -->
+        <section class="channels-section">
+            <div class="section-title">
+                <h2>Distribution Strategy</h2>
+                <p>Where to promote the lead magnet for maximum reach</p>
+            </div>
+
+            <div class="channels-grid">
+                <div class="channel-card">
+                    <div class="channel-icon channel-reddit">📱</div>
+                    <h4>Reddit</h4>
+                    <p>r/NewTubers, r/PartneredYouTube, r/youtubers</p>
+                    <div class="channel-reach">Reach: 1.5M+ creators</div>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-icon channel-discord">💬</div>
+                    <h4>Discord</h4>
+                    <p>YouTube Creator Café, Content Creators Cabin</p>
+                    <div class="channel-reach">Reach: 100K+ members</div>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-icon channel-twitter">🐦</div>
+                    <h4>Twitter/X</h4>
+                    <p>Creator community, YouTube tips threads</p>
+                    <div class="channel-reach">Organic + paid promotion</div>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-icon channel-email">✉️</div>
+                    <h4>Cold Outreach</h4>
+                    <p>DMs to struggling creators offering free value</p>
+                    <div class="channel-reach">30%+ reply rate target</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Metrics -->
+        <section class="metrics-section">
+            <div class="section-title">
+                <h2>Target Success Metrics</h2>
+                <p>KPIs to track lead magnet performance</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #FF4D4D;">30%</div>
+                    <div class="metric-label">Landing Page Conversion</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #FFD93D;">45%</div>
+                    <div class="metric-label">Email Open Rate</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #4ECDC4;">15%</div>
+                    <div class="metric-label">Trial Conversion</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #45B7D1;">$29</div>
+                    <div class="metric-label">Target CAC</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2>Ready to Build This Lead Magnet?</h2>
+            <p>Download the complete PDF with all templates, copy, and email sequences</p>
+            <a href="#" class="cta-button">
+                <span>Get the Full Blueprint</span>
+                <span>→</span>
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">Script<span>win</span></div>
+            <p>Your Voice, Amplified • Lead Magnet Blueprint v1.0</p>
+        </footer>
+    </div>
+</body>
+</html>

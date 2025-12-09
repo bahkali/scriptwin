@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scriptwin – Feature Specifications</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --primary-dark: #7c3aed;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #eab308;
+            --dark: #0c0a1d;
+            --dark-mid: #1a1730;
+            --dark-light: #2a2545;
+            --gray: #71717a;
+            --gray-light: #a1a1aa;
+            --white: #ffffff;
+            --off-white: #fafafa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.05));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-light) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: var(--gray-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-bottom: 64px;
+        }
+
+        @media (max-width: 1000px) {
+            .stats-row { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .stat-item {
+            background: var(--dark-mid);
+            border: 1px solid var(--dark-light);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .section-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(139, 92, 246, 0.15);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        /* Feature Cards Grid */
+        .features-section {
+            margin-bottom: 80px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+
+        .feature-card {
+            background: var(--dark-mid);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--dark-light);
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(139, 92, 246, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .feature-header {
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            border-bottom: 1px solid var(--dark-light);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .feature-icon.auth { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .feature-icon.voice { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .feature-icon.generate { background: linear-gradient(135deg, #10b981, #059669); }
+        .feature-icon.history { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .feature-icon.billing { background: linear-gradient(135deg, #ec4899, #be185d); }
+        .feature-icon.dashboard { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+
+        .feature-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .feature-category {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .feature-category.core { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+        .feature-category.enhancement { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+
+        .feature-body {
+            padding: 24px;
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: var(--gray-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .feature-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            background: rgba(0,0,0,0.2);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .meta-value.low { color: var(--success); }
+        .meta-value.medium { color: var(--accent); }
+        .meta-value.high { color: var(--danger); }
+
+        /* User Stories */
+        .stories-section {
+            margin-top: 20px;
+        }
+
+        .stories-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+
+        .story-item {
+            background: rgba(0,0,0,0.15);
+            border-left: 3px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 10px;
+        }
+
+        .story-text {
+            font-size: 13px;
+            color: var(--gray-light);
+            font-style: italic;
+        }
+
+        .story-text strong {
+            color: var(--white);
+            font-style: normal;
+        }
+
+        /* Acceptance Criteria */
+        .ac-section {
+            margin-top: 16px;
+        }
+
+        .ac-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .ac-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .ac-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--gray-light);
+        }
+
+        .ac-check {
+            color: var(--success);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Technical Requirements Section */
+        .tech-section {
+            margin-bottom: 80px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .tech-grid { grid-template-columns: 1fr; }
+        }
+
+        .tech-card {
+            background: var(--dark-mid);
+            border: 1px solid var(--dark-light);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .tech-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tech-card-title::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .tech-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--gray-light);
+        }
+
+        .tech-bullet {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* API Endpoints */
+        .api-section {
+            margin-bottom: 80px;
+        }
+
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .api-grid { grid-template-columns: 1fr; }
+        }
+
+        .api-card {
+            background: var(--dark-mid);
+            border: 1px solid var(--dark-light);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .api-header {
+            padding: 16px 20px;
+            background: rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .api-method {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .api-method.get { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .api-method.post { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .api-method.put { background: rgba(245, 158, 11, 0.2); color: var(--accent); }
+        .api-method.delete { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+        .api-endpoint {
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            color: var(--white);
+        }
+
+        .api-body {
+            padding: 16px 20px;
+        }
+
+        .api-desc {
+            font-size: 13px;
+            color: var(--gray-light);
+            margin-bottom: 12px;
+        }
+
+        .api-detail {
+            font-size: 11px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .api-detail span {
+            color: var(--primary-light);
+        }
+
+        /* Database Schema */
+        .db-section {
+            margin-bottom: 80px;
+        }
+
+        .db-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .db-grid { grid-template-columns: 1fr; }
+        }
+
+        .db-card {
+            background: var(--dark-mid);
+            border: 1px solid var(--dark-light);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .db-header {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.05));
+            border-bottom: 1px solid var(--dark-light);
+        }
+
+        .db-table-name {
+            font-family: 'Space Mono', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .db-body {
+            padding: 16px 20px;
+        }
+
+        .db-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .db-field:last-child {
+            border-bottom: none;
+        }
+
+        .db-field-name {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            color: var(--white);
+        }
+
+        .db-field-type {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--secondary);
+        }
+
+        /* Testing Matrix */
+        .testing-section {
+            margin-bottom: 80px;
+        }
+
+        .testing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .testing-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .testing-grid { grid-template-columns: 1fr; }
+        }
+
+        .testing-card {
+            background: var(--dark-mid);
+            border: 1px solid var(--dark-light);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .testing-type {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .testing-icon {
+            font-size: 18px;
+        }
+
+        .testing-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .testing-item {
+            font-size: 12px;
+            color: var(--gray-light);
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .testing-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Success Metrics */
+        .metrics-section {
+            margin-bottom: 80px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+
+        .metrics-card {
+            background: var(--dark-mid);
+            border: 1px solid var(--dark-light);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .metrics-category {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metrics-category.adoption { color: var(--success); }
+        .metrics-category.technical { color: var(--secondary); }
+        .metrics-category.business { color: var(--accent); }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-name {
+            font-size: 13px;
+            color: var(--gray-light);
+        }
+
+        .metric-target {
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, var(--dark-mid), var(--dark-light));
+            border-radius: 24px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--white), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-section p {
+            font-size: 15px;
+            color: var(--gray-light);
+            margin-bottom: 24px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--dark-light);
+        }
+
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .footer-brand span {
+            color: var(--primary-light);
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="badge">📋 Feature Specifications</div>
+            <h1>MVP Feature Documentation</h1>
+            <p>Complete specifications for 6 core features — user stories, acceptance criteria, technical requirements, and implementation guidelines</p>
+        </header>
+
+        <!-- Stats Row -->
+        <section class="stats-row">
+            <div class="stat-item">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value">6</div>
+                <div class="stat-label">Core Features</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">📝</div>
+                <div class="stat-value">24</div>
+                <div class="stat-label">User Stories</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value">72</div>
+                <div class="stat-label">Acceptance Criteria</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🔌</div>
+                <div class="stat-value">12</div>
+                <div class="stat-label">API Endpoints</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🗄️</div>
+                <div class="stat-value">4</div>
+                <div class="stat-label">DB Tables</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🧪</div>
+                <div class="stat-value">48</div>
+                <div class="stat-label">Test Cases</div>
+            </div>
+        </section>
+
+        <!-- Feature Cards -->
+        <section class="features-section">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2 class="section-title">Feature Specifications</h2>
+            </div>
+
+            <div class="feature-grid">
+                <!-- Feature 1: Authentication -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon auth">🔐</div>
+                        <div class="feature-info">
+                            <h3>User Authentication</h3>
+                            <span class="feature-category core">Must-Have</span>
+                        </div>
+                    </div>
+                    <div class="feature-body">
+                        <p class="feature-description">Secure account management with email/password registration, verification, and session handling via Supabase Auth.</p>
+                        
+                        <div class="feature-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Effort</div>
+                                <div class="meta-value low">Low</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Priority</div>
+                                <div class="meta-value">P0</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Sprint</div>
+                                <div class="meta-value">Week 5-6</div>
+                            </div>
+                        </div>
+
+                        <div class="stories-section">
+                            <div class="stories-label">User Stories</div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> new creator, <strong>I want</strong> to create an account <strong>so that</strong> I can save my voice profile and access my scripts across devices.</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> returning user, <strong>I want</strong> to reset my password <strong>so that</strong> I can regain access if I forget it.</div>
+                            </div>
+                        </div>
+
+                        <div class="ac-section">
+                            <div class="ac-label">Acceptance Criteria</div>
+                            <div class="ac-list">
+                                <div class="ac-item"><span class="ac-check">✓</span> User can register with email and password</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Email verification sent within 30 seconds</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> User can login/logout with persistent sessions</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Password reset via email link works</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Voice Profile -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon voice">🎤</div>
+                        <div class="feature-info">
+                            <h3>Voice Profile Capture</h3>
+                            <span class="feature-category core">Must-Have</span>
+                        </div>
+                    </div>
+                    <div class="feature-body">
+                        <p class="feature-description">Analyzes 3-5 sample scripts to learn the creator's unique writing style, catchphrases, tone, and speaking patterns.</p>
+                        
+                        <div class="feature-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Effort</div>
+                                <div class="meta-value medium">Medium</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Priority</div>
+                                <div class="meta-value">P0</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Sprint</div>
+                                <div class="meta-value">Week 7</div>
+                            </div>
+                        </div>
+
+                        <div class="stories-section">
+                            <div class="stories-label">User Stories</div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> creator, <strong>I want</strong> to upload my best scripts <strong>so that</strong> Scriptwin learns my unique voice and style.</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> creator, <strong>I want</strong> to see my detected voice traits <strong>so that</strong> I can verify the analysis is accurate.</div>
+                            </div>
+                        </div>
+
+                        <div class="ac-section">
+                            <div class="ac-label">Acceptance Criteria</div>
+                            <div class="ac-list">
+                                <div class="ac-item"><span class="ac-check">✓</span> User can paste 3-5 scripts (min 500 words each)</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> System extracts tone, catchphrases, structure</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Voice profile displays detected characteristics</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> User can update samples anytime</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Script Generation -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon generate">✨</div>
+                        <div class="feature-info">
+                            <h3>Script Generation</h3>
+                            <span class="feature-category core">Must-Have</span>
+                        </div>
+                    </div>
+                    <div class="feature-body">
+                        <p class="feature-description">Core AI feature that generates full YouTube scripts matching the creator's voice from a topic, outline, or title input.</p>
+                        
+                        <div class="feature-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Effort</div>
+                                <div class="meta-value high">High</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Priority</div>
+                                <div class="meta-value">P0</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Sprint</div>
+                                <div class="meta-value">Week 7-8</div>
+                            </div>
+                        </div>
+
+                        <div class="stories-section">
+                            <div class="stories-label">User Stories</div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> creator, <strong>I want</strong> to generate a script from a topic <strong>so that</strong> I can save hours of writing time.</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> creator, <strong>I want</strong> to regenerate with feedback <strong>so that</strong> I can iterate until satisfied.</div>
+                            </div>
+                        </div>
+
+                        <div class="ac-section">
+                            <div class="ac-label">Acceptance Criteria</div>
+                            <div class="ac-list">
+                                <div class="ac-item"><span class="ac-check">✓</span> User enters topic and optional outline</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Script generated in under 60 seconds</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Output matches user's voice profile (7+/10 rating)</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> User can select length (short/medium/long)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Script History -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon history">📚</div>
+                        <div class="feature-info">
+                            <h3>Script History</h3>
+                            <span class="feature-category core">Must-Have</span>
+                        </div>
+                    </div>
+                    <div class="feature-body">
+                        <p class="feature-description">Persistent storage and management of all generated scripts with search, edit, delete, and regeneration capabilities.</p>
+                        
+                        <div class="feature-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Effort</div>
+                                <div class="meta-value low">Low</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Priority</div>
+                                <div class="meta-value">P0</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Sprint</div>
+                                <div class="meta-value">Week 8</div>
+                            </div>
+                        </div>
+
+                        <div class="stories-section">
+                            <div class="stories-label">User Stories</div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> creator, <strong>I want</strong> to view all my past scripts <strong>so that</strong> I can reference or reuse them.</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> creator, <strong>I want</strong> to edit saved scripts <strong>so that</strong> I can refine them for my videos.</div>
+                            </div>
+                        </div>
+
+                        <div class="ac-section">
+                            <div class="ac-label">Acceptance Criteria</div>
+                            <div class="ac-list">
+                                <div class="ac-item"><span class="ac-check">✓</span> Scripts auto-saved after generation</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> List view with search by title/topic</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Inline editing with auto-save</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Delete with confirmation dialog</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 5: Stripe Billing -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon billing">💳</div>
+                        <div class="feature-info">
+                            <h3>Stripe Billing</h3>
+                            <span class="feature-category core">Must-Have</span>
+                        </div>
+                    </div>
+                    <div class="feature-body">
+                        <p class="feature-description">Subscription management with Stripe integration, supporting multiple tiers, usage limits, and self-service account management.</p>
+                        
+                        <div class="feature-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Effort</div>
+                                <div class="meta-value medium">Medium</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Priority</div>
+                                <div class="meta-value">P0</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Sprint</div>
+                                <div class="meta-value">Week 9</div>
+                            </div>
+                        </div>
+
+                        <div class="stories-section">
+                            <div class="stories-label">User Stories</div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> user, <strong>I want</strong> to subscribe to a plan <strong>so that</strong> I can access script generation features.</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> subscriber, <strong>I want</strong> to manage my subscription <strong>so that</strong> I can upgrade or cancel anytime.</div>
+                            </div>
+                        </div>
+
+                        <div class="ac-section">
+                            <div class="ac-label">Acceptance Criteria</div>
+                            <div class="ac-list">
+                                <div class="ac-item"><span class="ac-check">✓</span> User can view and select pricing plans</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Stripe Checkout for secure payment</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Customer portal for self-service</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Webhooks handle subscription changes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 6: Usage Dashboard -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon dashboard">📊</div>
+                        <div class="feature-info">
+                            <h3>Usage Dashboard</h3>
+                            <span class="feature-category core">Must-Have</span>
+                        </div>
+                    </div>
+                    <div class="feature-body">
+                        <p class="feature-description">Central hub showing scripts generated, plan limits, billing status, and account settings with upgrade prompts.</p>
+                        
+                        <div class="feature-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Effort</div>
+                                <div class="meta-value low">Low</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Priority</div>
+                                <div class="meta-value">P0</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Sprint</div>
+                                <div class="meta-value">Week 10</div>
+                            </div>
+                        </div>
+
+                        <div class="stories-section">
+                            <div class="stories-label">User Stories</div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> subscriber, <strong>I want</strong> to see my usage stats <strong>so that</strong> I know how many scripts I've used.</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-text"><strong>As a</strong> user, <strong>I want</strong> to update my profile <strong>so that</strong> I can keep my account current.</div>
+                            </div>
+                        </div>
+
+                        <div class="ac-section">
+                            <div class="ac-label">Acceptance Criteria</div>
+                            <div class="ac-list">
+                                <div class="ac-item"><span class="ac-check">✓</span> Display scripts generated this month</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Show plan limit and progress bar</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Upgrade prompt when near limit</div>
+                                <div class="ac-item"><span class="ac-check">✓</span> Account settings (email, password)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Endpoints -->
+        <section class="api-section">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">API Endpoints</h2>
+            </div>
+
+            <div class="api-grid">
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method post">POST</span>
+                        <span class="api-endpoint">/api/auth/signup</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Create new user account with email verification</p>
+                        <div class="api-detail">Request: <span>{ email, password }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method post">POST</span>
+                        <span class="api-endpoint">/api/voice-profile</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Submit sample scripts for voice analysis</p>
+                        <div class="api-detail">Request: <span>{ scripts: string[] }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method get">GET</span>
+                        <span class="api-endpoint">/api/voice-profile</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Retrieve user's voice profile analysis</p>
+                        <div class="api-detail">Response: <span>{ traits, samples, updated_at }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method post">POST</span>
+                        <span class="api-endpoint">/api/generate-script</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Generate new script from topic/outline</p>
+                        <div class="api-detail">Request: <span>{ topic, outline?, length }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method get">GET</span>
+                        <span class="api-endpoint">/api/scripts</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">List user's script history with pagination</p>
+                        <div class="api-detail">Params: <span>?page=1&limit=20&search=</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method put">PUT</span>
+                        <span class="api-endpoint">/api/scripts/:id</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Update an existing script content</p>
+                        <div class="api-detail">Request: <span>{ content, title }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method delete">DELETE</span>
+                        <span class="api-endpoint">/api/scripts/:id</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Delete a script from history</p>
+                        <div class="api-detail">Response: <span>{ success: boolean }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method post">POST</span>
+                        <span class="api-endpoint">/api/stripe/checkout</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Create Stripe checkout session</p>
+                        <div class="api-detail">Request: <span>{ priceId, successUrl }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method post">POST</span>
+                        <span class="api-endpoint">/api/stripe/webhook</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Handle Stripe subscription events</p>
+                        <div class="api-detail">Events: <span>checkout.completed, subscription.*</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method get">GET</span>
+                        <span class="api-endpoint">/api/stripe/portal</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Get customer portal URL for billing</p>
+                        <div class="api-detail">Response: <span>{ url: string }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method get">GET</span>
+                        <span class="api-endpoint">/api/usage</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Get current usage stats and limits</p>
+                        <div class="api-detail">Response: <span>{ used, limit, plan, period }</span></div>
+                    </div>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-header">
+                        <span class="api-method put">PUT</span>
+                        <span class="api-endpoint">/api/user/profile</span>
+                    </div>
+                    <div class="api-body">
+                        <p class="api-desc">Update user profile settings</p>
+                        <div class="api-detail">Request: <span>{ name, email, preferences }</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Schema -->
+        <section class="db-section">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2 class="section-title">Database Schema</h2>
+            </div>
+
+            <div class="db-grid">
+                <div class="db-card">
+                    <div class="db-header">
+                        <span class="db-table-name">users</span>
+                    </div>
+                    <div class="db-body">
+                        <div class="db-field">
+                            <span class="db-field-name">id</span>
+                            <span class="db-field-type">uuid (PK)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">email</span>
+                            <span class="db-field-type">varchar (unique)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">name</span>
+                            <span class="db-field-type">varchar</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">stripe_customer_id</span>
+                            <span class="db-field-type">varchar</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">subscription_tier</span>
+                            <span class="db-field-type">enum</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">created_at</span>
+                            <span class="db-field-type">timestamp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-header">
+                        <span class="db-table-name">voice_profiles</span>
+                    </div>
+                    <div class="db-body">
+                        <div class="db-field">
+                            <span class="db-field-name">id</span>
+                            <span class="db-field-type">uuid (PK)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">user_id</span>
+                            <span class="db-field-type">uuid (FK)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">sample_scripts</span>
+                            <span class="db-field-type">text[]</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">voice_analysis</span>
+                            <span class="db-field-type">jsonb</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">updated_at</span>
+                            <span class="db-field-type">timestamp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-header">
+                        <span class="db-table-name">scripts</span>
+                    </div>
+                    <div class="db-body">
+                        <div class="db-field">
+                            <span class="db-field-name">id</span>
+                            <span class="db-field-type">uuid (PK)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">user_id</span>
+                            <span class="db-field-type">uuid (FK)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">topic</span>
+                            <span class="db-field-type">varchar</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">outline</span>
+                            <span class="db-field-type">text</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">content</span>
+                            <span class="db-field-type">text</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">regenerated_from</span>
+                            <span class="db-field-type">uuid (self-ref)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">created_at</span>
+                            <span class="db-field-type">timestamp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-header">
+                        <span class="db-table-name">subscriptions</span>
+                    </div>
+                    <div class="db-body">
+                        <div class="db-field">
+                            <span class="db-field-name">id</span>
+                            <span class="db-field-type">uuid (PK)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">user_id</span>
+                            <span class="db-field-type">uuid (FK)</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">stripe_subscription_id</span>
+                            <span class="db-field-type">varchar</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">status</span>
+                            <span class="db-field-type">enum</span>
+                        </div>
+                        <div class="db-field">
+                            <span class="db-field-name">current_period_end</span>
+                            <span class="db-field-type">timestamp</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testing Requirements -->
+        <section class="testing-section">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Testing Requirements</h2>
+            </div>
+
+            <div class="testing-grid">
+                <div class="testing-card">
+                    <div class="testing-type">
+                        <span class="testing-icon">🔬</span>
+                        Unit Tests
+                    </div>
+                    <div class="testing-items">
+                        <div class="testing-item">Voice profile analysis functions</div>
+                        <div class="testing-item">Script generation prompt builder</div>
+                        <div class="testing-item">Usage calculation logic</div>
+                        <div class="testing-item">Stripe webhook handlers</div>
+                        <div class="testing-item">Input validation helpers</div>
+                        <div class="testing-item">Date/time utilities</div>
+                    </div>
+                </div>
+
+                <div class="testing-card">
+                    <div class="testing-type">
+                        <span class="testing-icon">🔗</span>
+                        Integration Tests
+                    </div>
+                    <div class="testing-items">
+                        <div class="testing-item">Auth flow (signup → verify → login)</div>
+                        <div class="testing-item">Voice profile → Script generation</div>
+                        <div class="testing-item">Stripe checkout → Webhook → DB</div>
+                        <div class="testing-item">API endpoint responses</div>
+                        <div class="testing-item">Database operations</div>
+                        <div class="testing-item">Third-party API calls</div>
+                    </div>
+                </div>
+
+                <div class="testing-card">
+                    <div class="testing-type">
+                        <span class="testing-icon">👤</span>
+                        E2E Tests
+                    </div>
+                    <div class="testing-items">
+                        <div class="testing-item">New user onboarding flow</div>
+                        <div class="testing-item">Script generation journey</div>
+                        <div class="testing-item">Subscription upgrade path</div>
+                        <div class="testing-item">Script history management</div>
+                        <div class="testing-item">Account settings update</div>
+                        <div class="testing-item">Password reset flow</div>
+                    </div>
+                </div>
+
+                <div class="testing-card">
+                    <div class="testing-type">
+                        <span class="testing-icon">⚡</span>
+                        Performance Tests
+                    </div>
+                    <div class="testing-items">
+                        <div class="testing-item">Page load &lt; 2 seconds</div>
+                        <div class="testing-item">Script gen &lt; 60 seconds</div>
+                        <div class="testing-item">API response &lt; 500ms</div>
+                        <div class="testing-item">99.5% uptime target</div>
+                        <div class="testing-item">Load test: 100 concurrent</div>
+                        <div class="testing-item">Memory leak detection</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Metrics -->
+        <section class="metrics-section">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2 class="section-title">Success Metrics</h2>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metrics-card">
+                    <div class="metrics-category adoption">📈 Feature Adoption</div>
+                    <div class="metric-row">
+                        <span class="metric-name">Voice profile completion</span>
+                        <span class="metric-target">80%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Scripts per user/month</span>
+                        <span class="metric-target">5+</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Regeneration rate</span>
+                        <span class="metric-target">&lt;30%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Feature discovery</span>
+                        <span class="metric-target">90%</span>
+                    </div>
+                </div>
+
+                <div class="metrics-card">
+                    <div class="metrics-category technical">⚙️ Technical Performance</div>
+                    <div class="metric-row">
+                        <span class="metric-name">Script generation time</span>
+                        <span class="metric-target">&lt;60s</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">API response time (p95)</span>
+                        <span class="metric-target">&lt;500ms</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Error rate</span>
+                        <span class="metric-target">&lt;1%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Uptime</span>
+                        <span class="metric-target">99.5%</span>
+                    </div>
+                </div>
+
+                <div class="metrics-card">
+                    <div class="metrics-category business">💰 Business Impact</div>
+                    <div class="metric-row">
+                        <span class="metric-name">Voice match rating</span>
+                        <span class="metric-target">7+/10</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Free → Paid conversion</span>
+                        <span class="metric-target">10%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">Monthly churn</span>
+                        <span class="metric-target">&lt;5%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-name">NPS score</span>
+                        <span class="metric-target">40+</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Ready to Build?</h2>
+            <p>Download the complete PDF with full user stories, detailed acceptance criteria, and implementation guidelines</p>
+            <a href="#" class="cta-button">
+                <span>Get Complete Feature Specs</span>
+                <span>→</span>
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">Script<span>win</span></div>
+            <p>Feature Specifications v1.0 • MVP Phase 1</p>
+        </footer>
+    </div>
+</body>
+</html>
